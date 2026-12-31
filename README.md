@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://legendacr.github.io/size-of-space/"><img src="docs/banner.jpg" alt="Size of Space" width="100%" /></a>
+<a href="https://size-of-space.pages.dev"><img src="docs/banner.jpg" alt="Size of Space" width="100%" /></a>
 
 <br />
 <br />
@@ -9,7 +9,7 @@
 
 <br />
 
-<a href="https://legendacr.github.io/size-of-space/"><img src="https://img.shields.io/badge/Launch_the_journey-8a7aff?style=for-the-badge&logo=rocket&logoColor=white" alt="Launch the journey" /></a>
+<a href="https://size-of-space.pages.dev"><img src="https://img.shields.io/badge/Launch_the_journey-8a7aff?style=for-the-badge&logo=rocket&logoColor=white" alt="Launch the journey" /></a>
 
 <br />
 <br />
@@ -18,7 +18,6 @@
 [![Three.js](https://img.shields.io/badge/three.js-WebGL-000?style=flat-square&logo=threedotjs&logoColor=white)](https://threejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev)
-[![Stars](https://img.shields.io/github/stars/LegendaCR/size-of-space?style=flat-square&color=c49aff)](https://github.com/LegendaCR/size-of-space/stargazers)
 
 [English](README.md) · [Русский](README.ru.md)
 
@@ -35,14 +34,14 @@ Scroll on and the camera keeps zooming out: asteroids give way to moons, planets
 Inspired by [neal.fun/size-of-life](https://neal.fun/size-of-life/), but for the cosmos.
 
 <div align="center">
-<a href="https://legendacr.github.io/size-of-space/#mercury"><img src="docs/journey.gif" alt="A tour of the Solar System followed by three size comparisons" width="100%" /></a>
+<a href="https://size-of-space.pages.dev/#mercury"><img src="docs/journey.gif" alt="A tour of the Solar System followed by three size comparisons" width="100%" /></a>
 <p><sub><b>THE JOURNEY</b> · a slow tour of the Solar System, then Earth vs the Sun, the Sun vs Betelgeuse and the Sun vs the observable universe</sub></p>
 </div>
 
 <table>
   <tr>
-    <td width="50%"><a href="https://legendacr.github.io/size-of-space/#compare=earth,sun"><img src="docs/screenshots/compare.jpg" alt="Compare mode: Earth next to the Sun" /></a></td>
-    <td width="50%"><a href="https://legendacr.github.io/size-of-space/#compare=sun,milkyway"><img src="docs/screenshots/compare2.jpg" alt="Compare mode: the Sun next to the Milky Way" /></a></td>
+    <td width="50%"><a href="https://size-of-space.pages.dev/#compare=earth,sun"><img src="docs/screenshots/compare.jpg" alt="Compare mode: Earth next to the Sun" /></a></td>
+    <td width="50%"><a href="https://size-of-space.pages.dev/#compare=sun,milkyway"><img src="docs/screenshots/compare2.jpg" alt="Compare mode: the Sun next to the Milky Way" /></a></td>
   </tr>
   <tr>
     <td align="center"><sub><b>COMPARE MODE</b> · Earth next to the Sun at true scale</sub></td>
@@ -52,31 +51,31 @@ Inspired by [neal.fun/size-of-life](https://neal.fun/size-of-life/), but for the
 
 <table>
   <tr>
-    <td width="50%"><a href="https://legendacr.github.io/size-of-space/#earth"><img src="docs/screenshots/earth.jpg" alt="Earth" /></a></td>
-    <td width="50%"><a href="https://legendacr.github.io/size-of-space/#saturn"><img src="docs/screenshots/saturn.jpg" alt="Saturn" /></a></td>
+    <td width="50%"><a href="https://size-of-space.pages.dev/#earth"><img src="docs/screenshots/earth.jpg" alt="Earth" /></a></td>
+    <td width="50%"><a href="https://size-of-space.pages.dev/#saturn"><img src="docs/screenshots/saturn.jpg" alt="Saturn" /></a></td>
   </tr>
   <tr>
     <td align="center"><sub><b>EARTH</b> · clouds with shadows, ocean glint and city lights</sub></td>
     <td align="center"><sub><b>SATURN</b> · ray-traced rings that cast shadows</sub></td>
   </tr>
   <tr>
-    <td width="50%"><a href="https://legendacr.github.io/size-of-space/#moon"><img src="docs/screenshots/moon.jpg" alt="The Moon" /></a></td>
-    <td width="50%"><a href="https://legendacr.github.io/size-of-space/#sgra"><img src="docs/screenshots/sgra.jpg" alt="Sagittarius A*" /></a></td>
+    <td width="50%"><a href="https://size-of-space.pages.dev/#moon"><img src="docs/screenshots/moon.jpg" alt="The Moon" /></a></td>
+    <td width="50%"><a href="https://size-of-space.pages.dev/#sgra"><img src="docs/screenshots/sgra.jpg" alt="Sagittarius A*" /></a></td>
   </tr>
   <tr>
     <td align="center"><sub><b>THE MOON</b> · real lunar maps with regolith lighting</sub></td>
     <td align="center"><sub><b>SAGITTARIUS A*</b> · an accretion disk with Doppler beaming</sub></td>
   </tr>
   <tr>
-    <td width="50%"><a href="https://legendacr.github.io/size-of-space/#pillars"><img src="docs/screenshots/pillars.jpg" alt="Pillars of Creation" /></a></td>
-    <td width="50%"><a href="https://legendacr.github.io/size-of-space/#milkyway"><img src="docs/screenshots/milkyway.jpg" alt="Milky Way" /></a></td>
+    <td width="50%"><a href="https://size-of-space.pages.dev/#pillars"><img src="docs/screenshots/pillars.jpg" alt="Pillars of Creation" /></a></td>
+    <td width="50%"><a href="https://size-of-space.pages.dev/#milkyway"><img src="docs/screenshots/milkyway.jpg" alt="Milky Way" /></a></td>
   </tr>
   <tr>
     <td align="center"><sub><b>PILLARS OF CREATION</b> · a stellar nursery</sub></td>
     <td align="center"><sub><b>MILKY WAY</b> · our home among 100+ billion stars</sub></td>
   </tr>
   <tr>
-    <td width="50%"><a href="https://legendacr.github.io/size-of-space/#betelgeuse"><img src="docs/screenshots/betelgeuse.jpg" alt="Betelgeuse" /></a></td>
+    <td width="50%"><a href="https://size-of-space.pages.dev/#betelgeuse"><img src="docs/screenshots/betelgeuse.jpg" alt="Betelgeuse" /></a></td>
     <td width="50%" valign="middle">
       <b>BETELGEUSE</b> · a red supergiant 764 times wider than the Sun.<br /><br />
       <sub>Unfamiliar units explain themselves: sizes in astronomical units come with a kilometre conversion, and hovering <code>AU</code> or <code>light-years</code> shows what the unit means.</sub>
@@ -90,11 +89,11 @@ Inspired by [neal.fun/size-of-life](https://neal.fun/size-of-life/), but for the
 - **Real surfaces.** Planets and moons use actual spacecraft maps (NASA, JPL, USGS, Solar System Scope) on 3D spheres with relief, atmospheres and physically based lighting.
 - **Ray-traced and ray-marched details**: Saturn's rings cast shadows on the planet and the planet on its rings; asteroids and comets are true 3D bodies with self-shadowing.
 - **Procedural deep space**: stars, black holes, nebulae, galaxies and the cosmic web are generated by custom GLSL shaders, so they are alive and never pixelate.
-- **Compare mode**: pick any two objects, from a 490-metre asteroid to the whole universe, and see them side by side at true scale, with diameter and volume ratios. When one is too small to see, it collapses to a point and a magnifier shows it up close. Every comparison has its own link, e.g. [`#compare=earth,sun`](https://legendacr.github.io/size-of-space/#compare=earth,sun).
+- **Compare mode**: pick any two objects, from a 490-metre asteroid to the whole universe, and see them side by side at true scale, with diameter and volume ratios. When one is too small to see, it collapses to a point and a magnifier shows it up close. Every comparison has its own link, e.g. [`#compare=earth,sun`](https://size-of-space.pages.dev/#compare=earth,sun).
 - **Units explained**: astronomical units come with a kilometre conversion, and hovering a unit shows what it means.
 - **A soundtrack that grows with scale**: generative music built with the Web Audio API. It starts as a quiet pad and gains a sub-bass, arpeggios, a choir, strings, timpani and bells as you travel outward.
 - **Real data**: diameters, distances and facts for every object, with links to Wikipedia.
-- **Smooth navigation** with the wheel, trackpad, swipes, keyboard or timeline. Every object has its own shareable URL, e.g. [`#betelgeuse`](https://legendacr.github.io/size-of-space/#betelgeuse).
+- **Smooth navigation** with the wheel, trackpad, swipes, keyboard or timeline. Every object has its own shareable URL, e.g. [`#betelgeuse`](https://size-of-space.pages.dev/#betelgeuse).
 - **English, Russian and Chinese**, picked automatically from your browser (or forced with the `?lang=` URL parameter and the language button).
 - **Light**: a static site with one runtime dependency (three.js) that works offline once cloned.
 
@@ -128,7 +127,7 @@ The music starts with your first click or key press, because browsers don't allo
 
 ```bash
 # 1. 克隆并安装依赖（本仓库仅有 three.js 一个运行时依赖）
-git clone https://github.com/LegendaCR/size-of-space.git
+git clone https://github.com/yufengwolf/size-of-space.git
 cd size-of-space
 npm install
 
@@ -143,7 +142,48 @@ npm run preview
 ```
 
 > **端口说明**：若默认端口（5173 / 4173）被占用，Vite 会自动顺延到 5174、4174……；也可手动指定，例如 `npm run preview -- --port 8080`。
-> **离线可用**：`npm run build` 后 `dist/` 完全静态、可离线运行，丢到 GitHub Pages / Cloudflare Pages / Netlify 均可。
+> **离线可用**：`npm run build` 后 `dist/` 完全静态、可离线运行，丢到 Cloudflare Pages / Netlify / 任意静态服务器均可。
+
+### Deploy to Cloudflare Pages
+
+This site is a pure Vite static build — no backend, no environment variables. The recommended way is to connect your GitHub repo directly in the Cloudflare dashboard; every push to `main` then triggers an automatic build and deploy.
+
+**Step 1 — Push this repo to GitHub** (skip if already done):
+
+```bash
+cd size-of-space
+git init
+git add .
+git commit -m "init"
+git branch -M main
+git remote add origin https://github.com/yufengwolf/size-of-space.git
+git push -u origin main
+```
+
+**Step 2 — Create the Pages project**:
+
+1. Go to [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+2. Authorize Cloudflare to access GitHub and pick the `yufengwolf/size-of-space` repository.
+3. Fill in the build settings exactly as below:
+
+| Setting | Value |
+| --- | --- |
+| **Project name** | `size-of-space` (this becomes `size-of-space.pages.dev`) |
+| **Production branch** | `main` |
+| **Framework preset** | `None` |
+| **Build command** | `npm run build` |
+| **Build output directory** | `dist` |
+| **Environment variables** | none needed |
+
+4. Click **Save and Deploy**. Wait ~1 minute for the first build to finish; you'll get a live URL at `https://size-of-space.pages.dev`.
+
+**Step 3 — Done.** From now on, every `git push` to `main` automatically rebuilds and republishes. `vite.config.ts` already sets `base: './'`, so the same `dist/` works on the `*.pages.dev` domain or on any custom domain you later bind in **Pages → Custom domains** without changing a single line of code.
+
+> **Optional — manual deploy with Wrangler** (instead of Git integration):
+> ```bash
+> npm run build
+> npx wrangler pages deploy dist --project-name=size-of-space
+> ```
 
 ### 语言切换
 
@@ -202,5 +242,5 @@ Contributions are welcome: new objects, better shaders, translations or fixes fo
 <b>If you enjoyed the trip, a star helps other people find it.</b>
 <br />
 <br />
-<sub><a href="LICENSE">MIT License</a> © LegendaCR</sub>
+<sub><a href="LICENSE">MIT License</a> · originally by <a href="https://github.com/LegendaCR/size-of-space">LegendaCR</a>, this is a fork maintained by you</sub>
 </div>

@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://legendacr.github.io/size-of-space/?lang=ru"><img src="docs/banner.jpg" alt="Size of Space" width="100%" /></a>
+<a href="https://size-of-space.pages.dev/?lang=ru"><img src="docs/banner.jpg" alt="Size of Space" width="100%" /></a>
 
 <br />
 <br />
@@ -9,7 +9,7 @@
 
 <br />
 
-<a href="https://legendacr.github.io/size-of-space/?lang=ru"><img src="https://img.shields.io/badge/%D0%9D%D0%B0%D1%87%D0%B0%D1%82%D1%8C_%D0%BF%D1%83%D1%82%D0%B5%D1%88%D0%B5%D1%81%D1%82%D0%B2%D0%B8%D0%B5-8a7aff?style=for-the-badge&logo=rocket&logoColor=white" alt="Начать путешествие" /></a>
+<a href="https://size-of-space.pages.dev/?lang=ru"><img src="https://img.shields.io/badge/%D0%9D%D0%B0%D1%87%D0%B0%D1%82%D1%8C_%D0%BF%D1%83%D1%82%D0%B5%D1%88%D0%B5%D1%81%D1%82%D0%B2%D0%B8%D0%B5-8a7aff?style=for-the-badge&logo=rocket&logoColor=white" alt="Начать путешествие" /></a>
 
 <br />
 <br />
@@ -63,11 +63,11 @@
 - **Настоящие поверхности.** Планеты и спутники используют реальные карты космических миссий (NASA, JPL, USGS, Solar System Scope) на 3D-сферах, с рельефом, атмосферой и физически корректным освещением.
 - **Трассировка лучей**: кольца Сатурна отбрасывают тень на планету, а планета на кольца. Астероиды и кометы — настоящие трёхмерные тела с самозатенением.
 - **Процедурный дальний космос**: звёзды, чёрные дыры, туманности, галактики и космическая паутина генерируются шейдерами GLSL, поэтому они живые и не теряют чёткости.
-- **Режим сравнения**: выберите любые два объекта, от 490-метрового астероида до всей Вселенной, и посмотрите на них рядом в реальном масштабе. Показывается разница по диаметру и по объёму. Если объект слишком мал, он превращается в точку, а лупа показывает его вблизи. У каждого сравнения есть своя ссылка, например [`#compare=earth,sun`](https://legendacr.github.io/size-of-space/?lang=ru#compare=earth,sun).
+- **Режим сравнения**: выберите любые два объекта, от 490-метрового астероида до всей Вселенной, и посмотрите на них рядом в реальном масштабе. Показывается разница по диаметру и по объёму. Если объект слишком мал, он превращается в точку, а лупа показывает его вблизи. У каждого сравнения есть своя ссылка, например [`#compare=earth,sun`](https://size-of-space.pages.dev/?lang=ru#compare=earth,sun).
 - **Понятные единицы**: к размерам в астрономических единицах добавлен пересчёт в километры, а при наведении на «а. е.» или «св. лет» всплывает объяснение.
 - **Музыка, которая растёт вместе с масштабом**: генеративный саундтрек на Web Audio API. Начинается с тихого пэда, а по мере полёта добавляются бас, арпеджио, хор, струнные, литавры и колокольчики.
 - **Реальные данные**: диаметры, расстояния и интересные факты со ссылками на Википедию.
-- **Плавная навигация** колесом мыши, тачпадом, свайпами, клавиатурой или по шкале. У каждого объекта своя ссылка, например [`#betelgeuse`](https://legendacr.github.io/size-of-space/?lang=ru#betelgeuse).
+- **Плавная навигация** колесом мыши, тачпадом, свайпами, клавиатурой или по шкале. У каждого объекта своя ссылка, например [`#betelgeuse`](https://size-of-space.pages.dev/?lang=ru#betelgeuse).
 - **Русский и английский**, выбираются автоматически по языку браузера.
 
 ## <img src="docs/icons/controls.svg" width="26" height="26" align="top" /> Управление
@@ -85,7 +85,7 @@
 ## <img src="docs/icons/terminal.svg" width="26" height="26" align="top" /> Запуск локально
 
 ```bash
-git clone https://github.com/LegendaCR/size-of-space.git
+git clone https://github.com/yufengwolf/size-of-space.git
 cd size-of-space
 npm install
 npm run dev
@@ -109,5 +109,5 @@ npm run dev
 <b>Если путешествие понравилось, поставьте звезду: так проект найдут другие.</b>
 <br />
 <br />
-<sub><a href="LICENSE">MIT License</a> © LegendaCR</sub>
+<sub><a href="LICENSE">MIT License</a> · originally by <a href="https://github.com/LegendaCR/size-of-space">LegendaCR</a>, this is a fork maintained by you</sub>
 </div>

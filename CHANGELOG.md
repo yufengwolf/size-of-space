@@ -4,7 +4,7 @@
 
 An interactive journey through the scale of the cosmos: scroll from a 490-metre asteroid to the edge of the observable universe.
 
-**Live demo:** https://legendacr.github.io/size-of-space/
+**Live demo:** https://size-of-space.pages.dev
 
 ### Highlights
 
@@ -20,7 +20,7 @@ An interactive journey through the scale of the cosmos: scroll from a 490-metre 
 ### Run locally
 
 ```bash
-git clone https://github.com/LegendaCR/size-of-space.git
+git clone https://github.com/yufengwolf/size-of-space.git
 cd size-of-space
 npm install
 npm run dev
