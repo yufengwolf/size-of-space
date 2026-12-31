@@ -20,7 +20,14 @@ export type Kind =
   | 'galaxy'
   | 'group'
   | 'web'
-  | 'cmb';
+  | 'cmb'
+  | 'quantum'
+  | 'atom'
+  | 'molecule'
+  | 'capsid'
+  | 'bacterium'
+  | 'cell'
+  | 'silhouette';
 
 export type Category =
   | 'asteroid'
@@ -38,7 +45,16 @@ export type Category =
   | 'galaxy'
   | 'galaxyGroup'
   | 'structure'
-  | 'universe';
+  | 'universe'
+  | 'quantum'
+  | 'atom'
+  | 'molecule'
+  | 'virus'
+  | 'cell'
+  | 'grain'
+  | 'organism'
+  | 'human'
+  | 'artifact';
 
 export interface Look {
   /** palette, hex strings */
@@ -1115,8 +1131,11 @@ const BASE: SpaceObject[] = [
 ];
 
 import { EXTRA } from './objects-extra';
+import { MICRO } from './objects-micro';
 
 /** Full catalogue (core + detail), always ordered small → large. */
 export const OBJECTS: SpaceObject[] = [...BASE, ...EXTRA].sort((a, b) => a.d - b.d);
+/** Full journey from quarks (10^-18 m) to the observable universe. */
+export const MICRO_PLUS_COSMOS: SpaceObject[] = [...MICRO, ...OBJECTS].sort((a, b) => a.d - b.d);
 
 export const UNITS = { KM, AU, LY, RSUN };

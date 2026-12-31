@@ -1,5 +1,5 @@
 import './style.css';
-import { OBJECTS } from './data/objects';
+import { MICRO_PLUS_COSMOS, OBJECTS } from './data/objects';
 import { Universe, type Placed } from './render/scene';
 import { STRINGS, detectLang, type Lang } from './i18n';
 import { formatAlt, formatHint, formatLength, formatRatio, scaleBar, unitTip } from './format';
@@ -9,21 +9,33 @@ import { Ambient } from './audio';
 // Simple (core) journey vs the full detailed catalogue, remembered locally.
 // Deep links pointing at a detail-only object auto-upgrade the mode so that
 // shared compare/anchor links never break.
-let mode: 'core' | 'detail' = (() => {
-  try { return localStorage.getItem('sos-mode') === 'detail' ? 'detail' : 'core'; } catch { return 'core'; }
-})();
-const CORE_LIST = OBJECTS.filter((o) => !o.detail);
+const qScope = new URLSearchParams(location.search).get('scope');
+const qMode = new URLSearchParams(location.search).get('mode');
+let mode: 'core' | 'detail' = (qMode === 'detail' || qMode === 'core')
+  ? qMode
+  : (() => { try { return localStorage.getItem('sos-mode') === 'detail' ? 'detail' : 'core'; } catch { return 'core'; } })();
+// Journey scope: cosmos (490 m asteroid -> observable universe) or full
+// scale (quark -> observable universe, +36 microscopic/human-scale objects).
+let scope: 'cosmos' | 'all' = (qScope === 'all' || qScope === 'cosmos')
+  ? qScope
+  : (() => { try { return localStorage.getItem('sos-scope') === 'all' ? 'all' : 'cosmos'; } catch { return 'cosmos'; } })();
 const hashIds = (() => {
   const h = decodeURIComponent(location.hash);
   const cmp = /^#compare=([^,]+),(.+)$/.exec(h);
   if (cmp) return [cmp[1], cmp[2]];
   return h.length > 1 ? [h.slice(1)] : [];
 })();
-if (mode === 'core' && hashIds.some((id) => id && !CORE_LIST.some((o) => o.id === id) && OBJECTS.some((o) => o.id === id))) {
+if (scope === 'cosmos' && hashIds.some((id) => id && !OBJECTS.some((o) => o.id === id) && MICRO_PLUS_COSMOS.some((o) => o.id === id))) {
+  scope = 'all';
+  try { localStorage.setItem('sos-scope', 'all'); } catch { /* ignore */ }
+}
+const CATALOGUE = scope === 'all' ? MICRO_PLUS_COSMOS : OBJECTS;
+const CORE_LIST = scope === 'all' ? MICRO_PLUS_COSMOS : OBJECTS.filter((o) => !o.detail);
+if (mode === 'core' && hashIds.some((id) => id && !CORE_LIST.some((o) => o.id === id) && CATALOGUE.some((o) => o.id === id))) {
   mode = 'detail';
   try { localStorage.setItem('sos-mode', 'detail'); } catch { /* ignore */ }
 }
-const ACTIVE = mode === 'detail' ? OBJECTS : CORE_LIST;
+const ACTIVE = mode === 'detail' ? CATALOGUE : CORE_LIST;
 
 const N = ACTIVE.length;
 
@@ -62,6 +74,7 @@ const localSegW = () => {
 const SSS = new Set(['sun', 'mercury', 'venus_atmosphere', 'earth_day', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune']);
 const textureCredit = (tex?: string[]) => {
   if (!tex?.length) return '';
+  if (tex[0].startsWith('shape_')) return 'Silhouette: original vector artwork';
   return SSS.has(tex[0]) ? 'Texture: Solar System Scope (CC BY 4.0)' : 'Texture: NASA / JPL / USGS (public domain)';
 };
 const EARTH = ACTIVE.find((o) => o.id === 'earth')!;
@@ -295,12 +308,21 @@ function applyLang() {
   const nextLang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length];
   $('btn-lang').textContent = nextLang === 'en' ? 'EN' : nextLang === 'ru' ? 'RU' : '中';
   $('btn-mode').textContent = mode === 'core' ? S.modeMore : S.modeLess;
+  $('btn-scope').textContent = scope === 'cosmos' ? S.scopeMore : S.scopeLess;
+  $('tagline').textContent = scope === 'all' ? S.taglineAll : S.tagline;
+  $('endText').textContent = scope === 'all' ? S.endTextAll : S.endText;
   refreshLabels();
   fillSelects();
   updateCompareText();
   labelWidths.length = 0;
   if (panelIndex >= 0) openPanel(panelIndex);
 }
+$('btn-scope').addEventListener('click', (e) => {
+  e.stopPropagation();
+  scope = scope === 'cosmos' ? 'all' : 'cosmos';
+  try { localStorage.setItem('sos-scope', scope); } catch { /* ignore */ }
+  location.reload();
+});
 $('btn-mode').addEventListener('click', (e) => {
   e.stopPropagation();
   mode = mode === 'core' ? 'detail' : 'core';

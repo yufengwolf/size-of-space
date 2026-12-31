@@ -702,6 +702,232 @@ void main() {
 }
 `;
 
+
+// ---------- microscopic / irregular forms ----------
+const QUANTUM = /* glsl */ `
+void main() {
+  vec2 p = vP; float r = length(p);
+  float t = uTime * 0.7 + uSeed;
+  float core = exp(-r * r * (7.0 + uP.x * 4.0));
+  float ang = atan(p.y, p.x);
+  float lobes = 0.5 + 0.5 * cos(ang * (uP.z > 0.0 ? uP.z : 3.0) + t * 0.5 + r * 4.0);
+  float n = fbm3(vec3(p * 4.5, t * 0.35 + uSeed));
+  float cloud = exp(-r * r * 2.2) * (0.35 + 0.65 * n) * (0.55 + 0.45 * lobes);
+  float ring = exp(-pow((r - 0.52 - 0.04 * sin(t)) * 9.0, 2.0)) * 0.25;
+  vec3 col = mix(uC1, uC2, clamp(cloud, 0.0, 1.0)) + uC3 * core * 1.2 + uC3 * ring;
+  float a = clamp(core * 1.2 + cloud * 0.85 + ring, 0.0, 1.0) * smoothstep(uExt, 0.2, r);
+  gl_FragColor = vec4(col, a * uAlpha);
+}
+`;
+
+const ATOM = /* glsl */ `
+void main() {
+  vec2 p = vP; float r = length(p);
+  float t = uTime * 0.5 + uSeed;
+  float shell = 0.0;
+  for (int k = 0; k < 3; k++) {
+    float fk = float(k);
+    float rad = 0.42 + fk * 0.23;
+    float w = 0.14 + fk * 0.03;
+    float a = atan(p.y, p.x) + t * (0.6 - fk * 0.15) + fk * 2.1;
+    float band = exp(-pow((r - rad) / w, 2.0));
+    float lobe = 0.65 + 0.35 * cos(a * (2.0 + fk * 2.0));
+    shell += band * lobe * (0.55 - fk * 0.1);
+    vec2 ep = vec2(cos(a * 1.6 + fk), sin(a * 1.6 + fk)) * rad;
+    float d = length(p - ep);
+    shell += exp(-d * d * 900.0) * 1.2;
+  }
+  float nuc = exp(-r * r * 160.0);
+  float halo = exp(-r * r * 3.0) * 0.28;
+  vec3 col = mix(uC1, uC2, clamp(shell, 0.0, 1.0)) + uC3 * (nuc * 1.4 + halo);
+  float a = clamp(shell * 0.7 + nuc + halo, 0.0, 1.0) * smoothstep(uExt, 0.4, r);
+  gl_FragColor = vec4(col, a * uAlpha);
+}
+`;
+
+const MOLECULE = /* glsl */ `
+float bond(vec2 p, vec2 a, vec2 b, float w) {
+  vec2 pa = p - a, ba = b - a;
+  float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
+  return 1.0 - smoothstep(w * 0.7, w, length(pa - ba * h));
+}
+vec3 atomBall(vec2 p, vec2 c, float R, vec3 col, out float a) {
+  vec2 q = (p - c) / R;
+  float r = length(q);
+  a = edge(r, 1.0);
+  vec3 n = sphere(clamp(q, -0.999, 0.999));
+  float sh = 0.18 + 0.95 * max(dot(n, LIGHT), 0.0);
+  return col * sh + vec3(0.35) * pow(max(n.z, 0.0), 8.0);
+}
+void main() {
+  vec2 p = vP;
+  vec4 o = vec4(0.0);
+  float st = uP.x;
+  float a; vec3 c;
+  if (st < 0.5) {
+    vec2 oC = vec2(0.0, 0.12), h1 = vec2(-0.48, -0.34), h2 = vec2(0.48, -0.34);
+    float ba = max(bond(p, oC, h1, 0.055), bond(p, oC, h2, 0.055));
+    o = over(vec4(mix(uC3, uC1, 0.4), ba * 0.9), o);
+    c = atomBall(p, h1, 0.20, uC2, a); o = over(vec4(c, a), o);
+    c = atomBall(p, h2, 0.20, uC2, a); o = over(vec4(c, a), o);
+    c = atomBall(p, oC, 0.34, uC1, a); o = over(vec4(c, a), o);
+  } else if (st < 1.5) {
+    for (int k = 0; k < 14; k++) {
+      float fk = float(k) / 13.0;
+      float y = -0.92 + fk * 1.84;
+      float ph = fk * 9.0 + uTime * 0.25;
+      float x1 = 0.40 * sin(ph), x2 = -x1;
+      if (k > 0) {
+        float pf = float(k - 1) / 13.0;
+        float py = -0.92 + pf * 1.84;
+        float pph = pf * 9.0 + uTime * 0.25;
+        float px1 = 0.40 * sin(pph), px2 = -px1;
+        float b = max(bond(p, vec2(px1, py), vec2(x1, y), 0.045),
+                      bond(p, vec2(px2, py), vec2(x2, y), 0.045));
+        b = max(b, bond(p, vec2(x1, y), vec2(x2, y), 0.025) * 0.7);
+        o = over(vec4(mix(uC3, uC1, 0.5), b * 0.9), o);
+      }
+      c = atomBall(p, vec2(x1, y), 0.075, uC1, a); o = over(vec4(c, a), o);
+      c = atomBall(p, vec2(x2, y), 0.075, uC2, a); o = over(vec4(c, a), o);
+    }
+  } else {
+    for (int k = 0; k < 6; k++) {
+      float a0 = float(k) * 1.04719755 + 0.5236;
+      float a1 = float(k + 1) * 1.04719755 + 0.5236;
+      vec2 q0 = vec2(cos(a0), sin(a0)) * 0.62;
+      vec2 q1 = vec2(cos(a1), sin(a1)) * 0.62;
+      o = over(vec4(mix(uC3, uC1, 0.4), bond(p, q0, q1, 0.055) * 0.9), o);
+      c = atomBall(p, q0, 0.17, mix(uC1, uC2, float(k) / 5.0), a); o = over(vec4(c, a), o);
+    }
+    o = over(vec4(uC2, bond(p, vec2(0.54, 0.31), vec2(0.90, 0.52), 0.045) * 0.9), o);
+    c = atomBall(p, vec2(0.90, 0.52), 0.14, uC2, a); o = over(vec4(c, a), o);
+  }
+  gl_FragColor = vec4(o.rgb, o.a * uAlpha);
+}
+`;
+
+const CAPSID = /* glsl */ `
+void main() {
+  vec2 p = vP; float r = length(p);
+  vec4 o = vec4(0.0);
+  float t = uTime * 0.15 + uSeed;
+  if (uP.z > 0.0) {
+    float h = exp(-pow((r - 1.0) * 5.0, 2.0)) * 0.22;
+    o = over(vec4(uC3, h), o);
+  }
+  float ang = atan(p.y, p.x);
+  float sp = cos(ang * max(uP.x, 6.0) + t);
+  float spikeEnd = 0.86 + 0.28 * pow(max(sp, 0.0), 3.0) * uP.y;
+  float spike = (1.0 - smoothstep(spikeEnd - 0.06, spikeEnd, r)) * step(0.62, r);
+  spike *= smoothstep(0.3, 0.8, sp);
+  o = over(vec4(uC3, spike * 0.95), o);
+  if (r < 1.0) {
+    vec3 n = sphere(p);
+    vec3 q = rotY(n, t);
+    float fac = pow(abs(dot(normalize(q), normalize(vec3(1.0, 0.7, 0.5)))), 6.0);
+    float cells = voro2(q.xy * (3.0 + uP.w * 4.0)).x;
+    vec3 alb = mix(uC1, uC2, 0.35 + 0.55 * smoothstep(0.15, 0.6, cells));
+    alb = mix(alb, uC3, fac * 0.25);
+    float sh = 0.38 + 0.85 * max(dot(n, LIGHT), 0.0);
+    float rim = pow(1.0 - n.z, 3.0) * 0.4;
+    o = over(vec4(alb * sh + uC3 * rim, edge(r, 1.0)), o);
+  }
+  gl_FragColor = vec4(o.rgb, o.a * uAlpha);
+}
+`;
+
+const BACTERIUM = /* glsl */ `
+void main() {
+  vec2 p = vP;
+  vec4 o = vec4(0.0);
+  float t = uTime * 0.8 + uSeed;
+  for (int k = 0; k < 3; k++) {
+    float fk = float(k) - 1.0;
+    float a = -0.22 + fk * 0.20;
+    float curve = a + 0.16 * sin(p.x * 9.0 + t * 2.0 + fk * 2.0) * smoothstep(-0.5, -1.2, p.x);
+    float d = abs(p.y - curve);
+    float fl = (1.0 - smoothstep(0.012, 0.03, d)) * smoothstep(-0.92, -1.12, p.x) * smoothstep(-1.75, -1.50, p.x);
+    o = over(vec4(uC3, fl * 0.8), o);
+  }
+  vec2 q = vec2(p.x * 0.95, p.y * 2.3);
+  float rr = length(q);
+  if (rr < 1.0) {
+    vec3 n = sphere(clamp(q, -0.999, 0.999));
+    float f = fbm3(n * 4.0 + vec3(t * 0.05, 0.0, uSeed));
+    vec3 alb = mix(uC1, uC2, smoothstep(0.3, 0.7, f));
+    float dna = abs(fbm(vec3(q * 7.0, 3.0)) - 0.5);
+    alb = mix(alb, uC3, (1.0 - smoothstep(0.02, 0.08, dna)) * 0.45);
+    float sh = 0.2 + 1.0 * max(dot(n, LIGHT), 0.0);
+    o = over(vec4(alb * sh + uC3 * pow(1.0 - n.z, 3.0) * 0.35, edge(rr, 1.0)), o);
+  }
+  gl_FragColor = vec4(o.rgb, o.a * uAlpha);
+}
+`;
+
+const CELL = /* glsl */ `
+void main() {
+  vec2 p = vP; float r = length(p);
+  vec4 o = vec4(0.0);
+  float t = uTime * 0.2 + uSeed;
+  float ang = atan(p.y, p.x);
+  float wob = (0.04 + uP.y * 0.10) * sin(ang * 3.0 + t) + (0.02 + uP.y * 0.06) * cos(ang * 5.0 - t * 0.7);
+  float R = 0.92 + wob;
+  if (r < R + 0.08) {
+    vec2 q = p / R;
+    vec3 n = sphere(clamp(q, -0.999, 0.999));
+    float f = fbm3(vec3(q * 3.5, t * 0.2 + uSeed));
+    vec3 alb = mix(uC1, uC2, smoothstep(0.25, 0.75, f));
+    if (uP.x > 0.0) {
+      float dimple = exp(-r * r * 6.0);
+      alb *= 1.0 - dimple * 0.45 * uP.x;
+      alb += uC3 * exp(-pow((r - 0.68) * 6.0, 2.0)) * 0.25;
+    } else {
+      float nd = length(q - vec2(0.12, -0.08));
+      alb = mix(alb, uC3, (1.0 - smoothstep(0.20, 0.28, nd)) * uP.z);
+      vec2 v = voro2(q * (4.0 + uP.w * 3.0));
+      alb = mix(alb, uC3, (1.0 - smoothstep(0.06, 0.14, v.x)) * step(0.6, v.y) * 0.4);
+    }
+    float sh = 0.22 + 0.95 * max(dot(n, LIGHT), 0.0);
+    float rim = pow(1.0 - n.z, 3.0) * 0.6;
+    o = over(vec4(alb * sh + uC3 * rim, edge(r, R)), o);
+    float mem = exp(-pow((r - R) * 18.0, 2.0)) * 0.35;
+    o = over(vec4(uC3, mem), o);
+  }
+  gl_FragColor = vec4(o.rgb, o.a * uAlpha);
+}
+`;
+
+const SILHOUETTE = /* glsl */ `
+void main() {
+  vec2 p = vP;
+  vec4 o = vec4(0.0);
+  float r = length(p);
+  if (uLoaded > 0.01 && r < 1.0) {
+    vec2 uv = p * 0.5 + 0.5;
+    vec4 t = texture2D(uMap, uv);
+    float a = t.a;
+    if (a > 0.001) {
+      float e = max(2.5 / max(uPx, 1.0), 0.008);
+      float ax = texture2D(uMap, uv + vec2(e, 0.0)).a - texture2D(uMap, uv - vec2(e, 0.0)).a;
+      float ay = texture2D(uMap, uv + vec2(0.0, e)).a - texture2D(uMap, uv - vec2(0.0, e)).a;
+      float depth = min(texture2D(uMap, uv + vec2(e * 2.0, 0.0)).a + texture2D(uMap, uv - vec2(e * 2.0, 0.0)).a
+                      + texture2D(uMap, uv + vec2(0.0, e * 2.0)).a + texture2D(uMap, uv - vec2(0.0, e * 2.0)).a, 4.0);
+      vec3 n = normalize(vec3(-ax * (1.2 + uP.x), -ay * (1.2 + uP.x), 0.35 + depth * 0.22));
+      float sh = 0.48 + 0.85 * max(dot(n, LIGHT), 0.0);
+      float grain = fbm3(vec3(p * (6.0 + uP.y * 12.0), uSeed));
+      vec3 alb = mix(uC1, uC2, 0.3 + 0.45 * smoothstep(0.25, 0.75, grain));
+      alb *= (0.84 + 0.16 * t.r);
+      sh *= 1.15;
+      float rim = pow(1.0 - max(n.z, 0.0), 3.0) * 0.45;
+      o = over(vec4(alb * sh + uC3 * rim, a * uLoaded), o);
+    }
+    float g = exp(-pow((r - 0.85) * 3.0, 2.0)) * uP.z * 0.12 * smoothstep(1.0, 0.7, r);
+    o = over(vec4(uC3, g * uLoaded), o);
+  }
+  gl_FragColor = vec4(o.rgb, o.a * uAlpha);
+}
+`;
+
 export const FRAGMENTS: Record<string, string> = {
   textured: COMMON + TEXTURED,
   rocky: COMMON + ROCKY,
@@ -720,6 +946,13 @@ export const FRAGMENTS: Record<string, string> = {
   group: COMMON + GROUP,
   web: COMMON + WEB,
   cmb: COMMON + CMB,
+  quantum: COMMON + QUANTUM,
+  atom: COMMON + ATOM,
+  molecule: COMMON + MOLECULE,
+  capsid: COMMON + CAPSID,
+  bacterium: COMMON + BACTERIUM,
+  cell: COMMON + CELL,
+  silhouette: COMMON + SILHOUETTE,
 };
 
 export const BG_VERT = /* glsl */ `

@@ -132,7 +132,7 @@ button { font: inherit; color: inherit; }
 .icon-btn:hover { background: rgba(44, 52, 96, 0.68); border-color: rgba(255, 255, 255, 0.22); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
 .icon-btn:active { transform: scale(0.95); }
 .icon-btn.text { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; white-space: nowrap; }
-#btn-mode { width: auto; padding: 0 12px; }
+#btn-mode, #btn-scope { width: auto; padding: 0 12px; }
 .icon-btn svg { width: 18px; height: 18px; fill: currentColor; }
 #btn-sound .wave { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; opacity: 0.25; transition: opacity 0.2s; }
 #btn-sound[aria-pressed='true'] .wave { opacity: 1; }
@@ -492,4 +492,14 @@ body.shot .top, body.shot .cmp-bar, body.shot .bottom, body.shot .intro, body.sh
 /* shared yufeng rail: drawer mode below 860px — drop the persistent left offset */
 @media (max-width: 860px) {
   :root { --rail-w: 0px; }
+}
+
+/* compact top bar on narrow screens (scope + depth switches added) */
+@media (max-width: 700px) {
+  .top .actions { gap: 6px; }
+  .top .brand { display: none; }
+  .icon-btn.wide span { display: none; }
+  .icon-btn.wide { width: 38px; padding: 0; justify-content: center; }
+  .top .actions > a[href*="github"] { display: none; }
+  #btn-scope, #btn-mode { padding: 0 8px; font-size: 11px; }
 }

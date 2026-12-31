@@ -15,6 +15,10 @@ type UnitKey = keyof Strings['units'];
 
 /** Pick a human unit for a length in metres. */
 function unitFor(m: number): [UnitKey, number] {
+  if (m >= 1e-3 && m < 1) return ['mm', 1e-3];
+  if (m >= 1e-6 && m < 1e-3) return ['um', 1e-6];
+  if (m >= 1e-9 && m < 1e-6) return ['nm', 1e-9];
+  if (m >= 1e-12 && m < 1e-9) return ['pm', 1e-12];
   if (m < 1000) return ['m', 1];
   if (m < 1e9) return ['km', KM];
   if (m < 1e12) return ['mkm', 1e9];
@@ -25,6 +29,12 @@ function unitFor(m: number): [UnitKey, number] {
 }
 
 export function formatLength(m: number, lang: Lang, s: Strings) {
+  // Sub-picometre scales (quarks, electrons) are far clearer in scientific notation.
+  if (m > 0 && m < 1e-12) {
+    const e = Math.floor(Math.log10(m));
+    const mant = m / 10 ** e;
+    return `${num(mant, lang, 2)}·10${sup(e)} ${s.units.m}`;
+  }
   const [u, f] = unitFor(m);
   return `${num(m / f, lang)} ${s.units[u]}`;
 }
