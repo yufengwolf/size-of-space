@@ -161,6 +161,26 @@ export const OBJECTS: SpaceObject[] = [
     },
   },
   {
+    id: 'gaiabh1', d: 5.7e4, kind: 'blackhole', cat: 'blackhole', dist: 1560 * LY, wiki: 'Gaia_BH1',
+    look: { c: ['#ffb060', '#ffe8c8', '#ff5a1a'], p: [0.25, 0.8, 0, 0], ext: 3.2 },
+    name: { en: 'Gaia BH1', ru: 'Gaia BH1', zh: '盖亚BH1' },
+    fact: {
+      en: 'The closest known black hole, only about 1,500 light-years away. It betrays itself only by the wobble of a companion star.',
+      ru: 'Ближайшая из известных чёрных дыр, всего около 1500 световых лет. Она выдаёт себя лишь покачиванием звезды-компаньона.',
+      zh: '已知离地球最近的黑洞，仅约 1500 光年。它只靠伴星轨道的摆动暴露自己的存在。',
+    },
+  },
+  {
+    id: 'cygx1', d: 1.24e5, kind: 'blackhole', cat: 'blackhole', dist: 7200 * LY, wiki: 'Cygnus_X-1',
+    look: { c: ['#4a9aff', '#cfe4ff', '#ff5a1a'], p: [0.28, 1, 0, 0.6], ext: 3.2 },
+    name: { en: 'Cygnus X-1', ru: 'Лебедь X-1', zh: '天鹅座X-1' },
+    fact: {
+      en: 'A black hole feeding on a giant blue star. X-rays from its accretion disk were the subject of a famous bet that Stephen Hawking lost.',
+      ru: 'Чёрная дыра, питающаяся веществом голубого гиганта. Рентген её диска стал предметом знаменитого пари, которое Стивен Хокинг проиграл.',
+      zh: '一个正在吞食蓝色巨星的黑洞。其吸积盘的X射线曾是一场著名打赌的主角——霍金输了那场赌。',
+    },
+  },
+  {
     id: 'hyperion', d: 270 * KM, kind: 'asteroid', cat: 'moon', dist: 9.5 * AU, wiki: 'Hyperion_(moon)',
     look: { c: ['#5c5040', '#9a8a70', '#cbbba0'], p: [0.18, 2.4, 0, 0], seed: 88 },
     name: { en: 'Hyperion', ru: 'Гиперион', zh: '土卫七' },
@@ -168,6 +188,26 @@ export const OBJECTS: SpaceObject[] = [
       en: 'A moon of Saturn that looks like a sponge and tumbles chaotically: its rotation is unpredictable.',
       ru: 'Спутник Сатурна, похожий на губку. Он хаотично кувыркается, и его вращение невозможно предсказать.',
       zh: '土星的一颗海绵状卫星，翻滚运动混乱：其自转不可预测。',
+    },
+  },
+  {
+    id: 'mimas', d: 396 * KM, kind: 'rocky', cat: 'moon', dist: 9.5 * AU, wiki: 'Mimas_(moon)',
+    look: { c: ['#8a8a86', '#b8b5ae', '#e0ddd6'], p: [0.5, 2.2, 0, 0] },
+    name: { en: 'Mimas', ru: 'Мимас', zh: '土卫一' },
+    fact: {
+      en: 'A giant crater makes it look like the Death Star. That impact nearly split the little moon apart.',
+      ru: 'Гигантский кратер делает её похожей на Звезду Смерти. Этот удар едва не расколол маленькую луну.',
+      zh: '一个巨型陨石坑让它酷似“死星”。那次撞击几乎把这颗小卫星整个撞碎。',
+    },
+  },
+  {
+    id: 'proteus', d: 420 * KM, kind: 'asteroid', cat: 'moon', dist: 30 * AU, wiki: 'Proteus_(moon)',
+    look: { c: ['#3a3835', '#66625c', '#8d887f'], p: [0.18, 1.2, 0, 0], seed: 91 },
+    name: { en: 'Proteus', ru: 'Протей', zh: '海卫八' },
+    fact: {
+      en: 'Neptune\'s second-largest moon, yet it stayed lumpy: too small for its own gravity to pull it into a sphere.',
+      ru: 'Вторая по величине луна Нептуна, но она осталась бесформенной: её слабая гравитация не смогла стянуть её в шар.',
+      zh: '海王星第二大卫星，却依然坑洼不规则：自身引力太小，没能把它拉成球形。',
     },
   },
   {
@@ -201,6 +241,26 @@ export const OBJECTS: SpaceObject[] = [
     },
   },
   {
+    id: 'tethys', d: 1062 * KM, kind: 'rocky', cat: 'moon', dist: 9.5 * AU, wiki: 'Tethys_(moon)',
+    look: { c: ['#c8c8c4', '#e8e8e4', '#f8f8f6'], p: [0.5, 1.8, 0, 0] },
+    name: { en: 'Tethys', ru: 'Тефия', zh: '土卫三' },
+    fact: {
+      en: 'A small moon of white ice, scarred by Ithaca Chasma — a canyon that runs three-quarters of the way around it.',
+      ru: 'Маленькая луна из белого льда, изрезанная каньоном Итака, опоясывающим три четверти её поверхности.',
+      zh: '一颗白色冰质小卫星，被“伊萨卡峡谷”划伤——这道峡谷绕了它四分之三圈。',
+    },
+  },
+  {
+    id: 'dione', d: 1123 * KM, kind: 'rocky', cat: 'moon', dist: 9.5 * AU, wiki: 'Dione_(moon)',
+    look: { c: ['#b8b8b2', '#d8d6d0', '#f0eee8'], p: [0.5, 1.6, 0, 0] },
+    name: { en: 'Dione', ru: 'Диона', zh: '土卫四' },
+    fact: {
+      en: 'Bright ice cliffs criss-cross its surface — traces of ancient cracks in its frozen crust.',
+      ru: 'Её поверхность пересекают яркие ледяные обрывы — следы древних разломов в замёрзшей коре.',
+      zh: '明亮冰崖纵横其表面——那是冰冻地壳远古裂痕的遗迹。',
+    },
+  },
+  {
     id: 'charon', d: 1212 * KM, kind: 'textured', cat: 'moon', dist: 34 * AU, wiki: 'Charon_(moon)',
     look: { c: ['#dcd2ca', '#ffffff', '#ffffff'], p: [0.8, 0.8, 0, 0], q: [0.02, 0, 0, 0], tex: ['charon'] },
     name: { en: 'Charon', ru: 'Харон', zh: '冥卫一' },
@@ -211,6 +271,76 @@ export const OBJECTS: SpaceObject[] = [
     },
   },
   {
+    id: 'makemake', d: 1430 * KM, kind: 'rocky', cat: 'dwarf', dist: 46 * AU, wiki: 'Makemake',
+    look: { c: ['#5a4640', '#9a7a6a', '#c8a88a'], p: [0.6, 1.8, 0, 0] },
+    name: { en: 'Makemake', ru: 'Макемаке', zh: '鸟神星' },
+    fact: {
+      en: 'A reddish Kuiper Belt world named after the creator god of Easter Island. Its discovery helped demote Pluto.',
+      ru: 'Красноватый мир пояса Койпера, названный в честь бога-творца острова Пасхи. Его открытие помогло лишить Плутон статуса планеты.',
+      zh: '柯伊伯带中的淡红色世界，以复活节岛的创世神命名。它的发现助推了冥王星的“降级”。',
+    },
+  },
+  {
+    id: 'iapetus', d: 1470 * KM, kind: 'rocky', cat: 'moon', dist: 9.5 * AU, wiki: 'Iapetus_(moon)',
+    look: { c: ['#2a2521', '#8a7a6a', '#d8d0c4'], p: [0.5, 1.5, 0.6, 0.4] },
+    name: { en: 'Iapetus', ru: 'Япет', zh: '土卫八' },
+    fact: {
+      en: 'One hemisphere is snow-bright, the other coal-dark, like a yin-yang symbol. It also wears a mountain ridge 13 km tall.',
+      ru: 'Одно полушарие ярко-снежное, другое угольно-чёрное — как символ инь-ян. А ещё его опоясывает горный хребет высотой 13 км.',
+      zh: '一半雪白、一半炭黑，宛如阴阳图案。它身上还横着一道 13 公里高的山脊。',
+    },
+  },
+  {
+    id: 'oberon', d: 1523 * KM, kind: 'rocky', cat: 'moon', dist: 19 * AU, wiki: 'Oberon_(moon)',
+    look: { c: ['#5a5048', '#8a8078', '#b8b0a4'], p: [0.5, 1.5, 0, 0] },
+    name: { en: 'Oberon', ru: 'Оберон', zh: '天卫四' },
+    fact: {
+      en: 'The outermost of Uranus\'s five big moons. Its ancient cratered surface is marked by dark canyon floors.',
+      ru: 'Самая внешняя из пяти больших лун Урана. Её древняя кратерная поверхность изрезана тёмными днищами каньонов.',
+      zh: '天王星五颗大卫星中最外侧的一颗。古老布坑的表面上散布着深色的峡谷谷底。',
+    },
+  },
+  {
+    id: 'rhea', d: 1528 * KM, kind: 'rocky', cat: 'moon', dist: 9.5 * AU, wiki: 'Rhea_(moon)',
+    look: { c: ['#c0beba', '#e0deda', '#f4f2ee'], p: [0.5, 1.7, 0, 0] },
+    name: { en: 'Rhea', ru: 'Рея', zh: '土卫五' },
+    fact: {
+      en: 'Saturn\'s second-largest moon, an old ball of dirty ice that may even have a faint ring of its own.',
+      ru: 'Вторая по величине луна Сатурна — старый шар грязного льда, у которого, возможно, есть и собственное слабое кольцо.',
+      zh: '土星第二大卫星，一颗由脏冰构成的老球体，甚至可能带着自己微弱的环。',
+    },
+  },
+  {
+    id: 'titania', d: 1578 * KM, kind: 'rocky', cat: 'moon', dist: 19 * AU, wiki: 'Titania_(moon)',
+    look: { c: ['#8a7f78', '#b0a69c', '#d8d0c4'], p: [0.5, 1.5, 0.3, 0.3] },
+    name: { en: 'Titania', ru: 'Титания', zh: '天卫三' },
+    fact: {
+      en: 'Uranus\'s largest moon, cut by huge canyons that hint at a stretched and frozen interior ocean.',
+      ru: 'Крупнейшая луна Урана, изрезанная гигантскими каньонами — следами растянутого замёрзшего внутреннего океана.',
+      zh: '天王星最大的卫星，被巨大峡谷切开——那是内部海洋被拉伸冻结的线索。',
+    },
+  },
+  {
+    id: 'haumea', d: 1632 * KM, kind: 'rocky', cat: 'dwarf', dist: 43 * AU, wiki: 'Haumea',
+    look: { c: ['#c8c4c0', '#e8e4e0', '#f8f6f2'], p: [0.6, 1.5, 0, 0] },
+    name: { en: 'Haumea', ru: 'Хаумеа', zh: '妊神星' },
+    fact: {
+      en: 'Spins so fast — one day lasts under four hours — that it has stretched into an egg shape and even wears a ring.',
+      ru: 'Вращается так быстро — сутки короче четырёх часов, — что растянулась в форме яйца и даже обзавелась кольцом.',
+      zh: '自转快到一“天”不到 4 小时，整个人被甩成了蛋形，甚至还有一圈自己的环。',
+    },
+  },
+  {
+    id: 'eris', d: 2326 * KM, kind: 'rocky', cat: 'dwarf', dist: 96 * AU, wiki: 'Eris_(dwarf_planet)',
+    look: { c: ['#d0ccc8', '#e8e4e0', '#ffffff'], p: [0.6, 1.6, 0, 0] },
+    name: { en: 'Eris', ru: 'Эрида', zh: '阋神星' },
+    fact: {
+      en: 'Slightly smaller but heavier than Pluto. Its discovery forced astronomers to redefine what a planet is.',
+      ru: 'Чуть меньше Плутона, но массивнее. Его открытие заставило астрономов пересмотреть само понятие планеты.',
+      zh: '比冥王星略小却更重。它的发现迫使天文学家重新定义了“行星”。',
+    },
+  },
+  {
     id: 'pluto', d: 2377 * KM, kind: 'textured', cat: 'dwarf', dist: 34 * AU, wiki: 'Pluto',
     look: { c: ['#ffffff', '#8fb0ff', '#ffffff'], p: [0.5, 0.5, 0.35, 0], q: [0.02, 0, 0, 0], ext: 1.04, tex: ['pluto'] },
     name: { en: 'Pluto', ru: 'Плутон', zh: '冥王星' },
@@ -218,6 +348,16 @@ export const OBJECTS: SpaceObject[] = [
       en: 'Home to a heart-shaped plain of nitrogen ice. A year on Pluto lasts 248 Earth years.',
       ru: 'Здесь есть равнина из азотного льда в форме сердца. Год на Плутоне длится 248 земных лет.',
       zh: '拥有由氮冰构成的心形平原。冥王星上的一年相当于 248 个地球年。',
+    },
+  },
+  {
+    id: 'triton', d: 2707 * KM, kind: 'rocky', cat: 'moon', dist: 30 * AU, wiki: 'Triton_(moon)',
+    look: { c: ['#d8c0b0', '#e8d8c8', '#f8f0e8'], p: [0.5, 1.2, 0.3, 0.3] },
+    name: { en: 'Triton', ru: 'Тритон', zh: '海卫一' },
+    fact: {
+      en: 'Orbits backwards — a captured Kuiper Belt object. Nitrogen geysers erupt from the coldest surface in the Solar System.',
+      ru: 'Обращается в обратную сторону — захваченный объект пояса Койпера. С самой холодной поверхности Солнечной системы вырываются азотные гейзеры.',
+      zh: '逆行公转——一颗被海王星俘获的柯伊伯带天体。氮气间歇泉从全太阳系最冷的表面上喷发。',
     },
   },
   {
@@ -248,6 +388,16 @@ export const OBJECTS: SpaceObject[] = [
       en: 'The most volcanically active world we know, with over 400 active volcanoes heated by Jupiter\'s tides.',
       ru: 'Самый вулканически активный из известных миров: более 400 действующих вулканов, разогретых приливами Юпитера.',
       zh: '我们已知火山活动最剧烈的世界，有 400 多座活火山，由木星的潮汐加热。',
+    },
+  },
+  {
+    id: 'callisto', d: 4821 * KM, kind: 'rocky', cat: 'moon', dist: 5.2 * AU, wiki: 'Callisto_(moon)',
+    look: { c: ['#3a342e', '#6a6055', '#9a8d7a'], p: [0.5, 1.3, 0, 0] },
+    name: { en: 'Callisto', ru: 'Каллисто', zh: '木卫四' },
+    fact: {
+      en: 'The most heavily cratered world known. Its low radiation makes it a candidate base for future explorers of Jupiter.',
+      ru: 'Самая изрытая кратерами из известных планет. Низкий радиационный фон делает её кандидатом на базу будущих исследователей Юпитера.',
+      zh: '已知陨石坑最密集的世界。这里辐射很低，被视为未来木星探险者的候选基地。',
     },
   },
   {
@@ -381,6 +531,16 @@ export const OBJECTS: SpaceObject[] = [
     },
   },
   {
+    id: 'barnard', d: sunD(0.196), kind: 'star', cat: 'star', dist: 6 * LY, wiki: 'Barnard%27s_Star',
+    look: { c: ['#ff5a2a', '#ffb070', '#ff2a10'], p: [0.6, 0.5, 0, 0], ext: 1.9, tex: ['sun'] },
+    name: { en: 'Barnard\'s Star', ru: 'Звезда Барнарда', zh: '巴纳德星' },
+    fact: {
+      en: 'A fast-moving red dwarf with the largest proper motion in the sky, slipping across the constellations within mere centuries.',
+      ru: 'Быстрый красный карлик с наибольшим собственным движением на небе: за считанные века он пересекает целые созвездия.',
+      zh: '一颗快速移动的红矮星，拥有全天最大的自行——短短几个世纪就能“漂”过整个星座。',
+    },
+  },
+  {
     id: 'earthmoon', d: 2 * 384400 * KM, kind: 'orbit', cat: 'system', dist: null, wiki: 'Orbit_of_the_Moon',
     look: { c: ['#4a90ff', '#c8c8c8', '#5a7aa0'], orbits: [1], p: [0, 0.009, 0.0045, 0], ext: 1.05 },
     name: { en: 'Orbit of the Moon', ru: 'Орбита Луны', zh: '月球轨道' },
@@ -401,6 +561,16 @@ export const OBJECTS: SpaceObject[] = [
     },
   },
   {
+    id: 'acenA', d: sunD(1.22), kind: 'star', cat: 'star', dist: 4.37 * LY, wiki: 'Alpha_Centauri',
+    look: { c: ['#fff2c8', '#ffe8a0', '#ffcf5a'], p: [1, 0.5, 0, 0], ext: 1.8, tex: ['sun'] },
+    name: { en: 'Alpha Centauri A', ru: 'Альфа Центавра A', zh: '南门二A' },
+    fact: {
+      en: 'A near-twin of the Sun and the brightest member of the closest star system. An Earth-sized planet may orbit it.',
+      ru: 'Почти двойник Солнца и ярчайшая часть ближайшей звёздной системы. Вокруг неё, возможно, обращается планета размером с Землю.',
+      zh: '近乎太阳孪生兄弟，是最近恒星系统里最亮的一员。可能有一颗地球大小的行星绕它运行。',
+    },
+  },
+  {
     id: 'sirius', d: sunD(1.711), kind: 'star', cat: 'star', dist: 8.6 * LY, wiki: 'Sirius',
     look: { c: ['#cfe0ff', '#ffffff', '#8ab4ff'], p: [1, 0.3, 0, 0], ext: 1.9, tex: ['sun'] },
     name: { en: 'Sirius A', ru: 'Сириус A', zh: '天狼星A' },
@@ -411,6 +581,26 @@ export const OBJECTS: SpaceObject[] = [
     },
   },
   {
+    id: 'fomalhaut', d: sunD(1.84), kind: 'star', cat: 'star', dist: 25 * LY, wiki: 'Fomalhaut',
+    look: { c: ['#e8f0ff', '#ffffff', '#b0c8ff'], p: [1, 0.4, 0, 0], ext: 1.9, tex: ['sun'] },
+    name: { en: 'Fomalhaut', ru: 'Фомальгаут', zh: '北落师门' },
+    fact: {
+      en: 'A young star wrapped in a vast dusty ring — a snapshot of how our own planetary system formed.',
+      ru: 'Молодая звезда, окутанная огромным пылевым кольцом — застывший момент того, как формировалась наша Солнечная система.',
+      zh: '一颗被巨大尘埃环包裹的年轻恒星——如同太阳系诞生过程的一张快照。',
+    },
+  },
+  {
+    id: 'procyon', d: sunD(2.048), kind: 'star', cat: 'star', dist: 11.5 * LY, wiki: 'Procyon',
+    look: { c: ['#fff4d0', '#ffffff', '#ffd88a'], p: [1, 0.5, 0, 0], ext: 1.8, tex: ['sun'] },
+    name: { en: 'Procyon', ru: 'Процион', zh: '南河三' },
+    fact: {
+      en: 'The "Little Dog Star" is already swelling into a subgiant. Like Sirius, it has a white dwarf companion.',
+      ru: '«Малый Пёс» уже раздувается в субгиганта. Как и у Сириуса, у него есть спутник — белый карлик.',
+      zh: '这颗“小犬之星”正在膨胀为亚巨星。和天狼星一样，它也有一颗白矮星伴星。',
+    },
+  },
+  {
     id: 'vega', d: sunD(2.36), kind: 'star', cat: 'star', dist: 25 * LY, wiki: 'Vega',
     look: { c: ['#d6e4ff', '#ffffff', '#9abcff'], p: [1, 0.3, 0, 0], ext: 1.9, tex: ['sun'] },
     name: { en: 'Vega', ru: 'Вега', zh: '织女星' },
@@ -418,6 +608,26 @@ export const OBJECTS: SpaceObject[] = [
       en: 'Spins so fast it bulges at the equator. In 12,000 years it will become Earth\'s North Star.',
       ru: 'Вращается так быстро, что сплюснута у полюсов. Через 12 000 лет она станет Полярной звездой Земли.',
       zh: '自转极快，赤道处隆起。再过 1.2 万年，它将成为地球的北极星。',
+    },
+  },
+  {
+    id: 'regulus', d: sunD(3.09), kind: 'star', cat: 'star', dist: 79 * LY, wiki: 'Regulus',
+    look: { c: ['#cfe0ff', '#ffffff', '#8ab4ff'], p: [1.2, 0.4, 0, 0], ext: 1.9, tex: ['sun'] },
+    name: { en: 'Regulus', ru: 'Регул', zh: '轩辕十四' },
+    fact: {
+      en: 'The "little king" at the heart of Leo spins so fast — 96% of its breakup speed — that it is nearly flattened into an egg.',
+      ru: '«Маленький король» в сердце Льва вращается так быстро — 96% скорости разрыва, — что почти сплющился в яйцо.',
+      zh: '狮子座心脏里的“小国王”自转快到临界解体速度的 96%，整个被甩得近乎蛋形。',
+    },
+  },
+  {
+    id: 'spica', d: sunD(4.45), kind: 'star', cat: 'star', dist: 250 * LY, wiki: 'Spica',
+    look: { c: ['#bcd4ff', '#ffffff', '#6a9aff'], p: [1.4, 0.4, 0, 0], ext: 2, tex: ['sun'] },
+    name: { en: 'Spica', ru: 'Спика', zh: '角宿一' },
+    fact: {
+      en: 'Not one star but two blue giants whirling around each other every four days, so close that each bends the other\'s shape.',
+      ru: 'Это не одна звезда, а два голубых гиганта, кружащих друг вокруг друга каждые четыре дня так близко, что искажают форму друг друга.',
+      zh: '这不是一颗星，而是两颗每 4 天互绕一圈的蓝色巨星——近到彼此扭曲对方的形状。',
     },
   },
   {
