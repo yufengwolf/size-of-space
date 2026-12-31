@@ -143,8 +143,8 @@ const BASE: SpaceObject[] = [
     },
   },
   {
-    id: 'phobos', d: 22.5 * KM, kind: 'asteroid', cat: 'moon', dist: 1.5 * AU, wiki: 'Phobos_(moon)',
-    look: { c: ['#4a3f37', '#7a6b5d', '#a39484'], p: [0.16, 0.7, 0, 0], seed: 64 },
+    id: 'phobos', d: 22.5 * KM, kind: 'textured', cat: 'moon', dist: 1.5 * AU, wiki: 'Phobos_(moon)',
+    look: { c: ['#ffffff', '#ffffff', '#ffffff'], p: [0.9, 0.9, 0, 0], q: [0.02, 0, 0, 0], tex: ['phobos'] },
     name: { en: 'Phobos', ru: 'Фобос', zh: '火卫一' },
     fact: {
       en: 'Mars\'s larger moon is slowly spiralling inward. In ~50 million years it will crash into Mars or break into a ring.',
@@ -193,8 +193,8 @@ const BASE: SpaceObject[] = [
     },
   },
   {
-    id: 'mimas', d: 396 * KM, kind: 'rocky', cat: 'moon', dist: 9.5 * AU, wiki: 'Mimas_(moon)',
-    look: { c: ['#8a8a86', '#b8b5ae', '#e0ddd6'], p: [0.5, 2.2, 0, 0] },
+    id: 'mimas', d: 396 * KM, kind: 'textured', cat: 'moon', dist: 9.5 * AU, wiki: 'Mimas_(moon)',
+    look: { c: ['#ffffff', '#ffffff', '#ffffff'], p: [0.8, 0.7, 0, 0], q: [0.02, 0, 0, 0], tex: ['mimas'] },
     name: { en: 'Mimas', ru: 'Мимас', zh: '土卫一' },
     fact: {
       en: 'A giant crater makes it look like the Death Star. That impact nearly split the little moon apart.',
@@ -243,8 +243,8 @@ const BASE: SpaceObject[] = [
     },
   },
   {
-    id: 'tethys', d: 1062 * KM, kind: 'rocky', cat: 'moon', dist: 9.5 * AU, wiki: 'Tethys_(moon)',
-    look: { c: ['#c8c8c4', '#e8e8e4', '#f8f8f6'], p: [0.5, 1.8, 0, 0] },
+    id: 'tethys', d: 1062 * KM, kind: 'textured', cat: 'moon', dist: 9.5 * AU, wiki: 'Tethys_(moon)',
+    look: { c: ['#ffffff', '#ffffff', '#ffffff'], p: [0.7, 0.7, 0, 0], q: [0.02, 0, 0, 0], tex: ['tethys'] },
     name: { en: 'Tethys', ru: 'Тефия', zh: '土卫三' },
     fact: {
       en: 'A small moon of white ice, scarred by Ithaca Chasma — a canyon that runs three-quarters of the way around it.',
@@ -253,8 +253,8 @@ const BASE: SpaceObject[] = [
     },
   },
   {
-    id: 'dione', d: 1123 * KM, kind: 'rocky', cat: 'moon', dist: 9.5 * AU, wiki: 'Dione_(moon)',
-    look: { c: ['#b8b8b2', '#d8d6d0', '#f0eee8'], p: [0.5, 1.6, 0, 0] },
+    id: 'dione', d: 1123 * KM, kind: 'textured', cat: 'moon', dist: 9.5 * AU, wiki: 'Dione_(moon)',
+    look: { c: ['#ffffff', '#ffffff', '#ffffff'], p: [0.7, 0.7, 0, 0], q: [0.02, 0, 0, 0], tex: ['dione'] },
     name: { en: 'Dione', ru: 'Диона', zh: '土卫四' },
     fact: {
       en: 'Bright ice cliffs criss-cross its surface — traces of ancient cracks in its frozen crust.',
@@ -283,8 +283,8 @@ const BASE: SpaceObject[] = [
     },
   },
   {
-    id: 'iapetus', d: 1470 * KM, kind: 'rocky', cat: 'moon', dist: 9.5 * AU, wiki: 'Iapetus_(moon)',
-    look: { c: ['#2a2521', '#8a7a6a', '#d8d0c4'], p: [0.5, 1.5, 0.6, 0.4] },
+    id: 'iapetus', d: 1470 * KM, kind: 'textured', cat: 'moon', dist: 9.5 * AU, wiki: 'Iapetus_(moon)',
+    look: { c: ['#ffffff', '#ffffff', '#ffffff'], p: [0.7, 0.7, 0, 0], q: [0.02, 0, 0, 0], tex: ['iapetus'] },
     name: { en: 'Iapetus', ru: 'Япет', zh: '土卫八' },
     fact: {
       en: 'One hemisphere is snow-bright, the other coal-dark, like a yin-yang symbol. It also wears a mountain ridge 13 km tall.',
@@ -293,8 +293,8 @@ const BASE: SpaceObject[] = [
     },
   },
   {
-    id: 'oberon', d: 1523 * KM, kind: 'rocky', cat: 'moon', dist: 19 * AU, wiki: 'Oberon_(moon)',
-    look: { c: ['#5a5048', '#8a8078', '#b8b0a4'], p: [0.5, 1.5, 0, 0] },
+    id: 'oberon', d: 1523 * KM, kind: 'textured', cat: 'moon', dist: 19 * AU, wiki: 'Oberon_(moon)',
+    look: { c: ['#ffffff', '#ffffff', '#ffffff'], p: [0.7, 0.7, 0, 0], q: [0.02, 0, 0, 0], tex: ['oberon'] },
     name: { en: 'Oberon', ru: 'Оберон', zh: '天卫四' },
     fact: {
       en: 'The outermost of Uranus\'s five big moons. Its ancient cratered surface is marked by dark canyon floors.',
@@ -303,8 +303,8 @@ const BASE: SpaceObject[] = [
     },
   },
   {
-    id: 'rhea', d: 1528 * KM, kind: 'rocky', cat: 'moon', dist: 9.5 * AU, wiki: 'Rhea_(moon)',
-    look: { c: ['#c0beba', '#e0deda', '#f4f2ee'], p: [0.5, 1.7, 0, 0] },
+    id: 'rhea', d: 1528 * KM, kind: 'textured', cat: 'moon', dist: 9.5 * AU, wiki: 'Rhea_(moon)',
+    look: { c: ['#ffffff', '#ffffff', '#ffffff'], p: [0.7, 0.7, 0, 0], q: [0.02, 0, 0, 0], tex: ['rhea'] },
     name: { en: 'Rhea', ru: 'Рея', zh: '土卫五' },
     fact: {
       en: 'Saturn\'s second-largest moon, an old ball of dirty ice that may even have a faint ring of its own.',
@@ -313,8 +313,8 @@ const BASE: SpaceObject[] = [
     },
   },
   {
-    id: 'titania', d: 1578 * KM, kind: 'rocky', cat: 'moon', dist: 19 * AU, wiki: 'Titania_(moon)',
-    look: { c: ['#8a7f78', '#b0a69c', '#d8d0c4'], p: [0.5, 1.5, 0.3, 0.3] },
+    id: 'titania', d: 1578 * KM, kind: 'textured', cat: 'moon', dist: 19 * AU, wiki: 'Titania_(moon)',
+    look: { c: ['#ffffff', '#ffffff', '#ffffff'], p: [0.7, 0.7, 0, 0], q: [0.02, 0, 0, 0], tex: ['titania'] },
     name: { en: 'Titania', ru: 'Титания', zh: '天卫三' },
     fact: {
       en: 'Uranus\'s largest moon, cut by huge canyons that hint at a stretched and frozen interior ocean.',
@@ -353,8 +353,8 @@ const BASE: SpaceObject[] = [
     },
   },
   {
-    id: 'triton', d: 2707 * KM, kind: 'rocky', cat: 'moon', dist: 30 * AU, wiki: 'Triton_(moon)',
-    look: { c: ['#d8c0b0', '#e8d8c8', '#f8f0e8'], p: [0.5, 1.2, 0.3, 0.3] },
+    id: 'triton', d: 2707 * KM, kind: 'textured', cat: 'moon', dist: 30 * AU, wiki: 'Triton_(moon)',
+    look: { c: ['#ffffff', '#ffffff', '#ffffff'], p: [0.6, 0.7, 0, 0], q: [0.02, 0, 0, 0], tex: ['triton'] },
     name: { en: 'Triton', ru: 'Тритон', zh: '海卫一' },
     fact: {
       en: 'Orbits backwards — a captured Kuiper Belt object. Nitrogen geysers erupt from the coldest surface in the Solar System.',
@@ -393,8 +393,8 @@ const BASE: SpaceObject[] = [
     },
   },
   {
-    id: 'callisto', d: 4821 * KM, kind: 'rocky', cat: 'moon', dist: 5.2 * AU, wiki: 'Callisto_(moon)',
-    look: { c: ['#3a342e', '#6a6055', '#9a8d7a'], p: [0.5, 1.3, 0, 0] },
+    id: 'callisto', d: 4821 * KM, kind: 'textured', cat: 'moon', dist: 5.2 * AU, wiki: 'Callisto_(moon)',
+    look: { c: ['#ffffff', '#ffffff', '#ffffff'], p: [0.8, 0.8, 0, 0], q: [0.02, 0, 0, 0], tex: ['callisto'] },
     name: { en: 'Callisto', ru: 'Каллисто', zh: '木卫四' },
     fact: {
       en: 'The most heavily cratered world known. Its low radiation makes it a candidate base for future explorers of Jupiter.',
@@ -423,8 +423,8 @@ const BASE: SpaceObject[] = [
     },
   },
   {
-    id: 'ganymede', d: 5268 * KM, kind: 'rocky', cat: 'moon', dist: 5.2 * AU, wiki: 'Ganymede_(moon)',
-    look: { c: ['#5a5048', '#9a9088', '#cfc8bd'], p: [0.5, 1.4, 0.3, 0.4] },
+    id: 'ganymede', d: 5268 * KM, kind: 'textured', cat: 'moon', dist: 5.2 * AU, wiki: 'Ganymede_(moon)',
+    look: { c: ['#ffffff', '#ffffff', '#ffffff'], p: [0.7, 0.8, 0, 0], q: [0.02, 0, 0, 0], tex: ['ganymede'] },
     name: { en: 'Ganymede', ru: 'Ганимед', zh: '木卫三' },
     fact: {
       en: 'The largest moon in the Solar System, bigger than Mercury. It is the only moon with its own magnetic field.',
