@@ -10,6 +10,16 @@
   --display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color-scheme: dark;
+
+  /* tokens required by the shared yufeng rail (rail.css) */
+  --text: #eef1ff;
+  --text-soft: rgba(220, 228, 255, 0.8);
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-hover: rgba(255, 255, 255, 0.13);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --grad: linear-gradient(120deg, #a78bfa 0%, #67e8f9 100%);
 }
 
 * { box-sizing: border-box; }
@@ -82,7 +92,7 @@ button { font: inherit; color: inherit; }
 .top {
   position: fixed;
   top: 0;
-  left: 0;
+  left: var(--rail-w, 244px);
   right: 0;
   display: flex;
   justify-content: space-between;
@@ -132,7 +142,7 @@ button { font: inherit; color: inherit; }
 .intro {
   position: fixed;
   top: 11vh;
-  left: 0;
+  left: var(--rail-w, 244px);
   right: 0;
   text-align: center;
   pointer-events: none;
@@ -158,7 +168,7 @@ button { font: inherit; color: inherit; }
 .hint {
   position: fixed;
   bottom: 120px;
-  left: 50%;
+  left: calc(50% + var(--rail-w, 244px) / 2);
   transform: translateX(-50%);
   display: flex;
   gap: 10px;
@@ -182,7 +192,7 @@ button { font: inherit; color: inherit; }
 .outro {
   position: fixed;
   top: max(64px, 7vh);
-  left: 50%;
+  left: calc(50% + var(--rail-w, 244px) / 2);
   transform: translate(-50%, 12px);
   width: min(560px, calc(100% - 32px));
   text-align: center;
@@ -292,7 +302,7 @@ button { font: inherit; color: inherit; }
 /* ---------- bottom bar ---------- */
 .bottom {
   position: fixed;
-  left: 0;
+  left: var(--rail-w, 244px);
   right: 0;
   bottom: 0;
   display: grid;
@@ -309,7 +319,7 @@ button { font: inherit; color: inherit; }
   transition: width 0.1s linear;
 }
 .track { position: relative; height: 34px; cursor: pointer; touch-action: none; }
-.rail { position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; background: var(--faint); border-radius: 3px; overflow: hidden; }
+.track-rail { position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; background: var(--faint); border-radius: 3px; overflow: hidden; }
 .fill { height: 100%; background: linear-gradient(90deg, #7b8cff, #c49aff, #ffcf8a); box-shadow: 0 0 14px rgba(139, 154, 255, 0.55); }
 .ticks { position: absolute; inset: 0; }
 .tick {
@@ -384,7 +394,7 @@ body.comparing #btn-compare { border-color: rgba(157, 180, 255, 0.55); backgroun
 .cmp-bar {
   position: absolute;
   top: 70px;
-  left: 50%;
+  left: calc(50% + var(--rail-w, 244px) / 2);
   transform: translateX(-50%);
   display: flex;
   gap: 8px;
@@ -416,7 +426,7 @@ body.comparing #btn-compare { border-color: rgba(157, 180, 255, 0.55); backgroun
 .cmp-bar select option, .cmp-bar select optgroup { background: #0d1022; color: var(--fg); }
 .cmp-info {
   position: absolute;
-  left: 50%;
+  left: calc(50% + var(--rail-w, 244px) / 2);
   bottom: max(28px, env(safe-area-inset-bottom));
   transform: translateX(-50%);
   width: min(720px, calc(100% - 32px));
@@ -478,3 +488,8 @@ body.comparing #btn-compare { border-color: rgba(157, 180, 255, 0.55); backgroun
 .scale span { pointer-events: auto; align-self: flex-start; }
 .panel dd [data-tip]:hover::after, .panel dd[data-tip]:hover::after { left: 0; transform: none; }
 body.shot .top, body.shot .cmp-bar, body.shot .bottom, body.shot .intro, body.shot .hint, body.shot .outro { display: none !important; }
+
+/* shared yufeng rail: drawer mode below 860px — drop the persistent left offset */
+@media (max-width: 860px) {
+  :root { --rail-w: 0px; }
+}

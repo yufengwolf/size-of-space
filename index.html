@@ -12,6 +12,7 @@
     <meta property="og:image" content="./og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://yufeng-8x3.pages.dev/rail.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -21,10 +22,12 @@
     <div id="labels"></div>
 
     <header class="top">
-      <a class="brand" href="./" aria-label="Size of Space">
+      <span class="topbar-brand" style="display: contents">
+        <a class="brand" href="./" aria-label="Size of Space">
         <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="20" r="3" /><circle cx="17" cy="17" r="6" /><circle cx="27" cy="12" r="10" opacity=".5" /></svg>
         <span data-i18n="title"></span>
       </a>
+      </span>
       <div class="actions">
         <button id="btn-compare" class="icon-btn wide" title="Compare">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="14" r="3.2" /><circle cx="16" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
@@ -90,7 +93,7 @@
     <footer class="bottom">
       <div class="scale"><div class="bar" id="scale-bar"></div><span id="scale-label"></span></div>
       <div class="track" id="track">
-        <div class="rail"><div class="fill" id="track-fill"></div></div>
+        <div class="track-rail"><div class="fill" id="track-fill"></div></div>
         <div class="ticks" id="ticks"></div>
         <div class="thumb" id="thumb"></div>
       </div>
@@ -102,6 +105,7 @@
     </footer>
 
     <noscript>Size of Space needs JavaScript and WebGL.</noscript>
+    <script src="https://yufeng-8x3.pages.dev/rail.js" data-current="size-of-space" defer></script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
