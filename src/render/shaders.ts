@@ -755,31 +755,38 @@ void main() {
   vec2 fc = (vUv - 0.5) * uRes;
   vec2 hp = fc / uRes.y;
   vec3 col = uTint;
-  float h = fbm3(vec3(hp * 1.3 + vec2(uPan * 0.05, 0.0), uZoom * 0.12));
-  float h2 = fbm3(vec3(hp * 2.6 - vec2(uPan * 0.03, 0.0), uZoom * 0.12 + 7.0));
-  col += uHaze1 * smoothstep(0.45, 0.85, h) * 0.9;
-  col += uHaze2 * smoothstep(0.5, 0.9, h2) * 0.7;
-  col *= 1.0 - 0.35 * dot(vUv - 0.5, vUv - 0.5) * 2.0;
 
-  for (int k = 0; k < 4; k++) {
+  // Layered nebula: two soft clouds + a ridged dust lane between them.
+  float h = fbm3(vec3(hp * 1.2 + vec2(uPan * 0.04, 0.0), uZoom * 0.1));
+  float h2 = fbm3(vec3(hp * 2.4 - vec2(uPan * 0.03, 0.0), uZoom * 0.1 + 7.0));
+  float ridge = 1.0 - abs(2.0 * fbm3(vec3(hp * 3.0 + vec2(uPan * 0.02, 3.3), uZoom * 0.08 + 2.0)) - 1.0);
+  col += uHaze1 * smoothstep(0.4, 0.9, h) * 1.05;
+  col += uHaze2 * smoothstep(0.48, 0.92, h2) * 0.85;
+  col += mix(uHaze2, uHaze1, 0.5) * pow(ridge, 3.0) * 0.2;
+  // Deep-space vignette with a faint core glow.
+  col *= 1.0 - 0.42 * dot(vUv - 0.5, vUv - 0.5) * 2.0;
+  col += uTint * 0.5 * (1.0 - dot(vUv - 0.5, vUv - 0.5) * 1.4);
+
+  // Five parallax star layers, finer than before and gently twinkling.
+  for (int k = 0; k < 5; k++) {
     float fk = float(k);
-    float s = fract(uZoom * 0.45 + fk / 4.0);
+    float s = fract(uZoom * 0.4 + fk / 5.0);
     float scale = exp2(s * 4.0);
     float fade = smoothstep(0.0, 0.25, s) * smoothstep(1.0, 0.7, s);
     float cell = 70.0;
-    vec2 uv = fc * scale / (cell * 16.0) + vec2(uPan * 0.15, 0.0) / scale + fk * 17.3 + floor(uZoom * 0.45 + fk / 4.0) * 31.7;
+    vec2 uv = fc * scale / (cell * 16.0) + vec2(uPan * 0.13, 0.0) / scale + fk * 17.3 + floor(uZoom * 0.4 + fk / 5.0) * 31.7;
     vec2 g = uv * 16.0;
     vec2 i = floor(g), f = fract(g);
     float hsh = hash21(i);
-    if (hsh < 0.16) {
+    if (hsh < 0.15) {
       vec2 c = 0.15 + 0.7 * hash22(i + 3.1);
       float cellPx = cell / scale;
-      float rad = (0.55 + 0.9 * pow(hash21(i + 1.7), 6.0)) / max(cellPx, 1.0);
+      float rad = (0.5 + 0.95 * pow(hash21(i + 1.7), 6.0)) / max(cellPx, 1.0);
       float d = length(f - c);
-      float b = exp(-d * d / (rad * rad)) * (0.35 + 0.65 * pow(hash21(i + 5.3), 2.0));
-      b *= 0.75 + 0.25 * sin(uTime * (1.0 + 3.0 * hash21(i + 8.0)) + hsh * 40.0);
-      vec3 sc = mix(vec3(0.75, 0.85, 1.0), vec3(1.0, 0.85, 0.7), hash21(i + 2.9));
-      col += sc * b * fade;
+      float b = exp(-d * d / (rad * rad)) * (0.3 + 0.7 * pow(hash21(i + 5.3), 2.0));
+      b *= 0.75 + 0.25 * sin(uTime * (0.8 + 2.6 * hash21(i + 8.0)) + hsh * 40.0);
+      vec3 sc = mix(vec3(0.72, 0.82, 1.0), vec3(1.0, 0.86, 0.68), hash21(i + 2.9));
+      col += sc * b * fade * (1.0 + 0.22 * fk);
     }
   }
   gl_FragColor = vec4(col, 1.0);

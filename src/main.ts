@@ -26,6 +26,39 @@ if (mode === 'core' && hashIds.some((id) => id && !CORE_LIST.some((o) => o.id ==
 const ACTIVE = mode === 'detail' ? OBJECTS : CORE_LIST;
 
 const N = ACTIVE.length;
+
+const labelWidths: number[] = [];
+
+const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+
+// ---------- weighted journey pacing ----------
+// Each step's length on the progress axis is proportional to its zoom gain:
+// stretches of similar-sized objects fly by, dramatic jumps get screen time.
+const segW = (i: number) => clamp(Math.log10(ACTIVE[i + 1].d / ACTIVE[i].d) * 3.2, 0.45, 2.6);
+const WPOS: number[] = [];
+{
+  let acc = 0;
+  for (let i = 0; i < N; i++) { WPOS.push(acc); if (i < N - 1) acc += segW(i); }
+}
+const W_TOTAL = WPOS[N - 1];
+/** Weighted-axis position for a fractional index. */
+const posAt = (p: number) => {
+  const i = Math.min(Math.max(Math.floor(p), 0), N - 2);
+  return WPOS[i] + (WPOS[i + 1] - WPOS[i]) * clamp(p - i, 0, 1);
+};
+/** Inverse of posAt: weighted-axis position -> fractional index. */
+const indexAt = (w: number) => {
+  const x = clamp(w, 0, W_TOTAL);
+  let i = 0;
+  while (i < N - 2 && WPOS[i + 1] < x) i++;
+  const seg = Math.max(1e-6, WPOS[i + 1] - WPOS[i]);
+  return Math.min(N - 1, i + clamp((x - WPOS[i]) / seg, 0, 1));
+};
+/** Length of the segment the camera currently sits in (weighted units). */
+const localSegW = () => {
+  const i = Math.min(Math.max(Math.floor(target), 0), N - 2);
+  return WPOS[i + 1] - WPOS[i];
+};
 const SSS = new Set(['sun', 'mercury', 'venus_atmosphere', 'earth_day', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune']);
 const textureCredit = (tex?: string[]) => {
   if (!tex?.length) return '';
@@ -76,9 +109,6 @@ const pinnedTime = parseFloat(new URLSearchParams(location.search).get('t') ?? '
 let progress = target;
 let lastInput = 0;
 let panelIndex = -1;
-const labelWidths: number[] = [];
-
-const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const setTarget = (v: number) => {
   target = clamp(v, 0, N - 1);
   lastInput = performance.now();
@@ -124,7 +154,7 @@ const ticks = $('ticks');
 ACTIVE.forEach((o, i) => {
   const t = document.createElement('button');
   t.className = 'tick';
-  t.style.left = `${(i / (N - 1)) * 100}%`;
+  t.style.left = `${(WPOS[i] / W_TOTAL) * 100}%`;
   t.dataset.cat = o.cat;
   t.addEventListener('click', (e) => { e.stopPropagation(); go(i); });
   ticks.appendChild(t);
@@ -134,7 +164,7 @@ const track = $('track');
 let dragTrack = false;
 const trackTo = (clientX: number) => {
   const rect = track.getBoundingClientRect();
-  setTarget(((clientX - rect.left) / rect.width) * (N - 1));
+  setTarget(indexAt(((clientX - rect.left) / rect.width) * W_TOTAL));
 };
 track.addEventListener('pointerdown', (e) => {
   dragTrack = true;
@@ -320,7 +350,7 @@ window.addEventListener('wheel', (e) => {
   if (cmp) return;
   const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
   const unit = e.deltaMode === 1 ? 30 : e.deltaMode === 2 ? 600 : 1;
-  setTarget(target + clamp(d * unit, -120, 120) * 0.0045);
+  setTarget(target + clamp((clamp(d * unit, -120, 120) * 0.00405) / localSegW(), -1.5, 1.5));
 }, { passive: false });
 
 window.addEventListener('keydown', (e) => {
@@ -345,7 +375,7 @@ canvas.addEventListener('pointermove', (e) => {
   if (!drag) return;
   const dx = e.clientX - drag.x;
   if (Math.abs(dx) > 6) drag.moved = true;
-  if (drag.moved && !cmp) setTarget(drag.t - dx / Math.max(universe.width * 0.35, 200));
+  if (drag.moved && !cmp) setTarget(drag.t - dx / Math.max(universe.width * 0.35, 200) / localSegW());
 });
 canvas.addEventListener('pointerup', (e) => {
   if (drag && !drag.moved) handleClick(e.clientX, e.clientY);
@@ -426,7 +456,7 @@ function compareFrame(now: number, dt: number) {
     leader.style.cssText = `left:${dx}px;top:${iy + s / 2}px;height:${Math.max(0, dy - md / 2 - 3 - (iy + s / 2))}px`;
     $('cmp-zoom').textContent = S.cmpZoom(formatRatio(res.inset.zoom, lang));
   } else cmpInset.hidden = leader.hidden = dot.hidden = true;
-  ambient.setDepth(Math.max(a, b) / (N - 1));
+  ambient.setDepth(WPOS[Math.max(a, b)] / W_TOTAL);
 }
 
 function resize() {
@@ -486,7 +516,7 @@ function frame(now: number) {
   labelEls.forEach((el, i) => el.classList.toggle('show', visible.has(i)));
 
   // chrome
-  const pct = (progress / (N - 1)) * 100;
+  const pct = (posAt(progress) / W_TOTAL) * 100;
   thumb.style.left = `${pct}%`;
   fill.style.width = `${pct}%`;
   counter.textContent = `${cur + 1} / ${N}`;
@@ -503,7 +533,7 @@ function frame(now: number) {
     setTip(barLabel, unitTip(sb.px / k, S));
   }
 
-  ambient.setDepth(progress / (N - 1));
+  ambient.setDepth(posAt(progress) / W_TOTAL);
 
   if (Math.abs(progress - cur) < 0.02 && hashIndex !== cur) {
     hashIndex = cur;
