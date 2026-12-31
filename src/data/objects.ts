@@ -213,6 +213,16 @@ const BASE: SpaceObject[] = [
     },
   },
   {
+    id: 'miranda', d: 471.6 * KM, kind: 'textured', cat: 'moon', dist: 19 * AU, wiki: 'Miranda_(moon)',
+    look: { c: ['#ffffff', '#ffffff', '#ffffff'], p: [0.8, 0.7, 0, 0], q: [0.02, 0, 0, 0], tex: ['miranda'] },
+    name: { en: 'Miranda', ru: 'Миранда', zh: '天卫五' },
+    fact: {
+      en: 'A patchwork world of mismatched terrains, home to Verona Rupes — the tallest cliff known anywhere, roughly 20 km high. In this feeble gravity a dropped rock would fall for ten minutes.',
+      ru: 'Лоскутный мир из несовместимых ландшафтов, где находится Верона Рупс — высочайший известный обрыв (около 20 км). В столь слабой гравитации камень падал бы десять минут.',
+      zh: '一块由互不相干地形拼成的补丁世界，拥有太阳系最高的悬崖——维罗纳断崖，落差约 20 公里。在这里松手扔块石头，要整整十分钟才落地。',
+    },
+  },
+  {
     id: 'enceladus', d: 504 * KM, kind: 'textured', cat: 'moon', dist: 9.5 * AU, wiki: 'Enceladus',
     look: { c: ['#ffffff', '#cfe6ff', '#ffffff'], p: [0.6, 0.6, 0, 0], q: [0.03, 0, 0, 0], tex: ['enceladus'] },
     name: { en: 'Enceladus', ru: 'Энцелад', zh: '土卫二' },
@@ -270,6 +280,26 @@ const BASE: SpaceObject[] = [
       en: 'Pluto\'s moon is so large that the two orbit a point in empty space between them. Its north pole is stained red.',
       ru: 'Спутник Плутона настолько велик, что оба тела вращаются вокруг точки в пустоте между ними. Северный полюс Харона окрашен в красный.',
       zh: '冥王星的卫星极大，二者绕它们之间的虚空中的一点旋转。它的北极被染成红色。',
+    },
+  },
+  {
+    id: 'ariel', d: 1158 * KM, kind: 'textured', cat: 'moon', dist: 19 * AU, wiki: 'Ariel_(moon)',
+    look: { c: ['#ffffff', '#ffffff', '#ffffff'], p: [0.7, 0.7, 0, 0], q: [0.02, 0, 0, 0], tex: ['ariel'] },
+    name: { en: 'Ariel', ru: 'Ариэль', zh: '天卫一' },
+    fact: {
+      en: 'The brightest of the major Uranian moons. Its valleys were flooded by icy "lava" from within, leaving a young surface crisscrossed by rifts.',
+      ru: 'Самая яркая из крупных лун Урана. Её долины затопила ледяная «лава» из недр, оставив молодую поверхность, изрезанную разломами.',
+      zh: '天卫大卫星中最亮的一颗，峡谷曾被内部的冰「熔岩」淹没，年轻的表面布满裂谷痕迹。',
+    },
+  },
+  {
+    id: 'umbriel', d: 1169 * KM, kind: 'textured', cat: 'moon', dist: 19 * AU, wiki: 'Umbriel_(moon)',
+    look: { c: ['#ffffff', '#ffffff', '#ffffff'], p: [0.7, 0.7, 0, 0], q: [0.02, 0, 0, 0], tex: ['umbriel'] },
+    name: { en: 'Umbriel', ru: 'Умбриэль', zh: '天卫二' },
+    fact: {
+      en: 'The darkest of the major Uranian moons — an ancient ball of soot. Near its equator glows Wunda, a mysterious bright ring nobody has explained.',
+      ru: 'Самая тёмная из крупных лун Урана — древний, как бы закопчённый шар. У экватора светится Вунда — загадочное яркое кольцо, которому нет объяснения.',
+      zh: '天卫大卫星中最暗的一颗——一个古老的黑煤球。赤道附近却有个来历不明的亮环「翁达」在发光。',
     },
   },
   {
