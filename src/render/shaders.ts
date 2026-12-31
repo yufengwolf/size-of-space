@@ -916,7 +916,7 @@ void main() {
       float sh = 0.48 + 0.85 * max(dot(n, LIGHT), 0.0);
       float grain = fbm3(vec3(p * (6.0 + uP.y * 12.0), uSeed));
       vec3 alb = mix(uC1, uC2, 0.3 + 0.45 * smoothstep(0.25, 0.75, grain));
-      alb *= (0.84 + 0.16 * t.r);
+      alb = mix(alb, t.rgb * 1.22, 0.62) * (0.88 + 0.12 * t.r);
       sh *= 1.15;
       float rim = pow(1.0 - max(n.z, 0.0), 3.0) * 0.45;
       o = over(vec4(alb * sh + uC3 * rim, a * uLoaded), o);
