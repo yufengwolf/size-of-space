@@ -5,13 +5,33 @@ import { STRINGS, detectLang, type Lang } from './i18n';
 import { formatAlt, formatHint, formatLength, formatRatio, scaleBar, unitTip } from './format';
 import { Ambient } from './audio';
 
-const N = OBJECTS.length;
+// ---------- catalogue mode ----------
+// Simple (core) journey vs the full detailed catalogue, remembered locally.
+// Deep links pointing at a detail-only object auto-upgrade the mode so that
+// shared compare/anchor links never break.
+let mode: 'core' | 'detail' = (() => {
+  try { return localStorage.getItem('sos-mode') === 'detail' ? 'detail' : 'core'; } catch { return 'core'; }
+})();
+const CORE_LIST = OBJECTS.filter((o) => !o.detail);
+const hashIds = (() => {
+  const h = decodeURIComponent(location.hash);
+  const cmp = /^#compare=([^,]+),(.+)$/.exec(h);
+  if (cmp) return [cmp[1], cmp[2]];
+  return h.length > 1 ? [h.slice(1)] : [];
+})();
+if (mode === 'core' && hashIds.some((id) => id && !CORE_LIST.some((o) => o.id === id) && OBJECTS.some((o) => o.id === id))) {
+  mode = 'detail';
+  try { localStorage.setItem('sos-mode', 'detail'); } catch { /* ignore */ }
+}
+const ACTIVE = mode === 'detail' ? OBJECTS : CORE_LIST;
+
+const N = ACTIVE.length;
 const SSS = new Set(['sun', 'mercury', 'venus_atmosphere', 'earth_day', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune']);
 const textureCredit = (tex?: string[]) => {
   if (!tex?.length) return '';
   return SSS.has(tex[0]) ? 'Texture: Solar System Scope (CC BY 4.0)' : 'Texture: NASA / JPL / USGS (public domain)';
 };
-const EARTH = OBJECTS.find((o) => o.id === 'earth')!;
+const EARTH = ACTIVE.find((o) => o.id === 'earth')!;
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
 const canvas = $<HTMLCanvasElement>('gl');
@@ -19,7 +39,7 @@ if (new URLSearchParams(location.search).has('clean')) document.body.classList.a
 if (new URLSearchParams(location.search).has('shot')) document.body.classList.add('shot');
 let universe: Universe;
 try {
-  universe = new Universe(canvas);
+  universe = new Universe(canvas, ACTIVE);
 } catch {
   document.body.innerHTML = '<p class="nogl">Size of Space needs WebGL. Please try a modern browser.</p>';
   throw new Error('WebGL unavailable');
@@ -31,7 +51,7 @@ let S = STRINGS[lang];
 const ambient = new Ambient();
 
 // ---------- state ----------
-const indexOf = (id: string) => OBJECTS.findIndex((o) => o.id === id);
+const indexOf = (id: string) => ACTIVE.findIndex((o) => o.id === id);
 const fromHash = () => {
   const id = decodeURIComponent(location.hash.slice(1));
   const i = indexOf(id);
@@ -75,7 +95,7 @@ const setTip = (el: HTMLElement, tip: string | null) => {
 
 // ---------- labels ----------
 const labelsEl = $('labels');
-const labelEls = OBJECTS.map((o, i) => {
+const labelEls = ACTIVE.map((o, i) => {
   const el = document.createElement('button');
   el.className = 'label';
   el.innerHTML = '<span class="n"></span><span class="s"></span><span class="a"></span>';
@@ -89,7 +109,7 @@ const labelEls = OBJECTS.map((o, i) => {
 });
 
 function refreshLabels() {
-  OBJECTS.forEach((o, i) => {
+  ACTIVE.forEach((o, i) => {
     const el = labelEls[i];
     el.querySelector('.n')!.textContent = o.name[lang];
     const sEl = el.querySelector<HTMLElement>('.s')!;
@@ -101,7 +121,7 @@ function refreshLabels() {
 
 // ---------- track ----------
 const ticks = $('ticks');
-OBJECTS.forEach((o, i) => {
+ACTIVE.forEach((o, i) => {
   const t = document.createElement('button');
   t.className = 'tick';
   t.style.left = `${(i / (N - 1)) * 100}%`;
@@ -128,7 +148,7 @@ track.addEventListener('pointerup', () => { dragTrack = false; setTarget(Math.ro
 const panel = $('panel');
 function openPanel(i: number) {
   panelIndex = i;
-  const o = OBJECTS[i];
+  const o = ACTIVE[i];
   $('p-cat').textContent = S.cat[o.cat];
   $('p-name').textContent = o.name[lang];
   const alt = formatAlt(o.d, lang, S);
@@ -143,7 +163,7 @@ function openPanel(i: number) {
     $('p-dist').textContent = o.dist === 0 ? S.youAreHere : formatLength(o.dist, lang, S);
     setTip($('p-dist'), o.dist ? unitTip(o.dist, S) : null);
   }
-  $('p-ratio').textContent = i > 0 ? S.prevRatio(formatRatio(o.d / OBJECTS[i - 1].d, lang), OBJECTS[i - 1].name[lang]) : '';
+  $('p-ratio').textContent = i > 0 ? S.prevRatio(formatRatio(o.d / ACTIVE[i - 1].d, lang), ACTIVE[i - 1].name[lang]) : '';
   $('p-fact').textContent = o.fact[lang];
   $<HTMLAnchorElement>('p-wiki').href = `https://en.wikipedia.org/wiki/${o.wiki}`;
   $('p-credits').textContent = textureCredit(o.look.tex);
@@ -167,7 +187,7 @@ function fillSelects() {
     sel.innerHTML = '';
     let group: HTMLOptGroupElement | null = null;
     let cat = '';
-    OBJECTS.forEach((o, i) => {
+    ACTIVE.forEach((o, i) => {
       if (o.cat !== cat) {
         cat = o.cat;
         group = document.createElement('optgroup');
@@ -187,7 +207,7 @@ function updateCompareText() {
   if (!cmp) return;
   selA.value = String(cmp.a);
   selB.value = String(cmp.b);
-  const [s, b] = OBJECTS[cmp.a].d <= OBJECTS[cmp.b].d ? [OBJECTS[cmp.a], OBJECTS[cmp.b]] : [OBJECTS[cmp.b], OBJECTS[cmp.a]];
+  const [s, b] = ACTIVE[cmp.a].d <= ACTIVE[cmp.b].d ? [ACTIVE[cmp.a], ACTIVE[cmp.b]] : [ACTIVE[cmp.b], ACTIVE[cmp.a]];
   if (cmp.a === cmp.b) {
     $('cmp-main').textContent = S.cmpSame;
     $('cmp-sub').textContent = '';
@@ -196,7 +216,7 @@ function updateCompareText() {
     $('cmp-main').textContent = S.cmpWider(b.name[lang], formatRatio(x, lang), s.name[lang]);
     $('cmp-sub').textContent = S.cmpVolume(formatRatio(x ** 3, lang), s.name[lang]);
   }
-  history.replaceState(null, '', `#compare=${OBJECTS[cmp.a].id},${OBJECTS[cmp.b].id}`);
+  history.replaceState(null, '', `#compare=${ACTIVE[cmp.a].id},${ACTIVE[cmp.b].id}`);
 }
 
 function enterCompare(a: number, b: number, instant = false) {
@@ -204,7 +224,7 @@ function enterCompare(a: number, b: number, instant = false) {
   const fresh = !cmp;
   cmp = { a, b };
   if (fresh) cmpLog = 0;
-  if (instant) cmpLog = Math.log(Math.min(OBJECTS[a].d, OBJECTS[b].d) / Math.max(OBJECTS[a].d, OBJECTS[b].d));
+  if (instant) cmpLog = Math.log(Math.min(ACTIVE[a].d, ACTIVE[b].d) / Math.max(ACTIVE[a].d, ACTIVE[b].d));
   document.body.classList.add('comparing');
   $('compare').hidden = false;
   hashIndex = -1;
@@ -244,12 +264,19 @@ function applyLang() {
   });
   const nextLang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length];
   $('btn-lang').textContent = nextLang === 'en' ? 'EN' : nextLang === 'ru' ? 'RU' : '中';
+  $('btn-mode').textContent = mode === 'core' ? S.modeMore : S.modeLess;
   refreshLabels();
   fillSelects();
   updateCompareText();
   labelWidths.length = 0;
   if (panelIndex >= 0) openPanel(panelIndex);
 }
+$('btn-mode').addEventListener('click', (e) => {
+  e.stopPropagation();
+  mode = mode === 'core' ? 'detail' : 'core';
+  try { localStorage.setItem('sos-mode', mode); } catch { /* ignore */ }
+  location.reload();
+});
 $('btn-lang').addEventListener('click', () => {
   lang = LANGS[(LANGS.indexOf(lang) + 1) % LANGS.length];
   try { localStorage.setItem('sos-lang', lang); } catch { /* ignore */ }
@@ -362,7 +389,7 @@ const clock = (now: number) => (Number.isFinite(pinnedTime) ? pinnedTime : (now 
 
 function compareFrame(now: number, dt: number) {
   const { a, b } = cmp!;
-  const want = Math.log(Math.min(OBJECTS[a].d, OBJECTS[b].d) / Math.max(OBJECTS[a].d, OBJECTS[b].d));
+  const want = Math.log(Math.min(ACTIVE[a].d, ACTIVE[b].d) / Math.max(ACTIVE[a].d, ACTIVE[b].d));
   cmpLog += (want - cmpLog) * Math.min(1, dt * 3);
   if (Number.isFinite(pinnedCompare)) cmpLog = want * pinnedCompare;
   if (Math.abs(want - cmpLog) < 1e-3) cmpLog = want;
@@ -480,7 +507,7 @@ function frame(now: number) {
 
   if (Math.abs(progress - cur) < 0.02 && hashIndex !== cur) {
     hashIndex = cur;
-    history.replaceState(null, '', cur === 0 ? location.pathname + location.search : `#${OBJECTS[cur].id}`);
+    history.replaceState(null, '', cur === 0 ? location.pathname + location.search : `#${ACTIVE[cur].id}`);
   }
   if (panelIndex >= 0 && Math.abs(progress - panelIndex) > 0.6) closePanel();
 

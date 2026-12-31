@@ -71,6 +71,8 @@ export interface SpaceObject {
   fact: L10n;
   dist: number | null;
   wiki: string;
+  /** Detail-mode only: hidden in the core (simple) catalogue. */
+  detail?: true;
 }
 
 const KM = 1e3;
@@ -79,7 +81,7 @@ const LY = 9.4607e15;
 const RSUN = 6.957e8; // solar radius
 const sunD = (r: number) => 2 * r * RSUN;
 
-export const OBJECTS: SpaceObject[] = [
+const BASE: SpaceObject[] = [
   {
     id: 'bennu', d: 490, kind: 'asteroid', cat: 'asteroid', dist: 1.5 * AU, wiki: '101955_Bennu',
     look: { c: ['#3a3633', '#6b645c', '#8d857a'], p: [0.22, 0.6, 0, 0], seed: 3 },
@@ -1081,5 +1083,10 @@ export const OBJECTS: SpaceObject[] = [
     },
   },
 ];
+
+import { EXTRA } from './objects-extra';
+
+/** Full catalogue (core + detail), always ordered small → large. */
+export const OBJECTS: SpaceObject[] = [...BASE, ...EXTRA].sort((a, b) => a.d - b.d);
 
 export const UNITS = { KM, AU, LY, RSUN };

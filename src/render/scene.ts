@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { OBJECTS, type SpaceObject } from '../data/objects';
+import { type SpaceObject } from '../data/objects';
 import { BG_FRAG, BG_VERT, FRAGMENTS, VERT } from './shaders';
 
 export interface Placed {
@@ -54,8 +54,8 @@ function loadTexture(name: string, renderer: THREE.WebGLRenderer) {
 }
 
 /** Every texture used by the catalogue, for background preloading. */
-export function allTextures() {
-  return [...new Set(OBJECTS.flatMap((o) => o.look.tex ?? []))];
+export function allTextures(list: SpaceObject[]) {
+  return [...new Set(list.flatMap((o) => o.look.tex ?? []))];
 }
 
 export class Universe {
@@ -67,10 +67,12 @@ export class Universe {
   private bg: THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial>;
   private xs: number[] = [];
   private rs: number[] = [];
+  private list: SpaceObject[];
   width = 1;
   height = 1;
 
-  constructor(canvas: HTMLCanvasElement) {
+  constructor(canvas: HTMLCanvasElement, list: SpaceObject[]) {
+    this.list = list;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
     this.renderer.setClearColor(0x020308, 1);
 
@@ -97,10 +99,10 @@ export class Universe {
     // Lay objects out on a line: each one sits to the right of the previous,
     // separated by a gap proportional to the smaller neighbour.
     let x = 0;
-    OBJECTS.forEach((o, i) => {
+    list.forEach((o, i) => {
       const r = o.d / 2;
       if (i > 0) {
-        const prev = OBJECTS[i - 1];
+        const prev = list[i - 1];
         const pr = prev.d / 2;
         const pe = this.ext(prev), ce = this.ext(o);
         x += pr + r + pr * 0.55 + pr * Math.max(0, pe - 1) + r * Math.max(0, ce - 1) * 0.6;
@@ -138,7 +140,7 @@ export class Universe {
 
   /** Radius (px) the focused object gets on screen. */
   focusRadius(progress = 0) {
-    const n = OBJECTS.length;
+    const n = this.list.length;
     // Pull back a little on the final object to leave room for the outro.
     const end = Math.min(1, Math.max(0, progress - (n - 2)));
     const wf = this.width < 700 ? 0.3 : 0.2;
@@ -147,7 +149,7 @@ export class Universe {
 
   /** Metres per pixel at a given progress. */
   view(progress: number) {
-    const n = OBJECTS.length;
+    const n = this.list.length;
     const p = Math.min(Math.max(progress, 0), n - 1);
     const i = Math.min(Math.floor(p), n - 2);
     const f = p - i;
@@ -201,23 +203,23 @@ export class Universe {
   }
 
   preload() {
-    allTextures().forEach((n) => loadTexture(n, this.renderer));
+    allTextures(this.list).forEach((n) => loadTexture(n, this.renderer));
   }
 
   render(progress: number, time: number): Placed[] {
     const { camX, k } = this.view(progress);
     const dpr = this.renderer.getPixelRatio();
-    const yOff = this.height * (0.03 - 0.07 * Math.min(1, Math.max(0, progress - (OBJECTS.length - 2))));
+    const yOff = this.height * (0.03 - 0.07 * Math.min(1, Math.max(0, progress - (this.list.length - 2))));
     const placed: Placed[] = [];
     const lo = Math.max(0, Math.floor(progress) - 5);
-    const hi = Math.min(OBJECTS.length - 1, Math.floor(progress) + 3);
+    const hi = Math.min(this.list.length - 1, Math.floor(progress) + 3);
 
     this.meshes.forEach((m, i) => {
       if (m && (i < lo || i > hi)) m.visible = false;
     });
 
     for (let i = lo; i <= hi; i++) {
-      const o = OBJECTS[i];
+      const o = this.list[i];
       const r = this.rs[i] * k;
       const x = (this.xs[i] - camX) * k;
       const ext = this.ext(o);
@@ -238,12 +240,12 @@ export class Universe {
 
   /** Show object i centred at (x, y) (three.js coordinates, y up) with radius r px. */
   private place(i: number, x: number, y: number, r: number, time: number) {
-    const o = OBJECTS[i];
+    const o = this.list[i];
     let m = this.meshes[i];
     if (!m) {
       m = new THREE.Mesh(this.plane, this.material(o));
       m.frustumCulled = false;
-      m.renderOrder = OBJECTS.length - i;
+      m.renderOrder = this.list.length - i;
       this.scene.add(m);
       this.meshes[i] = m;
     }
@@ -277,14 +279,14 @@ export class Universe {
    * When the small one is too tiny to see, it is also drawn magnified in an inset.
    */
   renderCompare(a: number, b: number, ratio: number, time: number) {
-    const [si, bi] = OBJECTS[a].d <= OBJECTS[b].d ? [a, b] : [b, a];
+    const [si, bi] = this.list[a].d <= this.list[b].d ? [a, b] : [b, a];
     this.meshes.forEach((m) => m && (m.visible = false));
     const w = this.width, h = this.height;
     const mobile = w < 700;
     // Keep everything between the selector bar (top) and the ratio text + labels (bottom).
     const top = mobile ? 172 : 112, bottom = 160;
     const yOff = h / 2 - (top + h - bottom) / 2;
-    const vb = this.visualExt(OBJECTS[bi]);
+    const vb = this.visualExt(this.list[bi]);
     const R = Math.max(24, Math.min(w * (mobile ? 0.3 : 0.24), h * 0.27, ((h - top - bottom) / 2) * 0.95) / Math.sqrt(vb));
     const r = R * ratio;
     const needInset = si !== bi && r < 14;
@@ -292,25 +294,25 @@ export class Universe {
     const size = Math.round(Math.max(64, Math.min(mobile ? 140 : 200, R * 1.1, dotY - top - 40)));
     const gap = Math.max(36, R * 0.25 + 18, needInset ? size / 2 + 28 : 0);
     const half = R * vb; // visible half-width of the big object
-    const sHalf = r * this.visualExt(OBJECTS[si]); // and of the small one
+    const sHalf = r * this.visualExt(this.list[si]); // and of the small one
     const total = 2 * sHalf + gap + 2 * half;
     const left = -total / 2;
     const xs = left + sHalf, xb = left + 2 * sHalf + gap + half;
 
     this.place(bi, xb, yOff, R, time);
     if (si !== bi && r > 0.35) this.place(si, xs, yOff, r, time);
-    this.background(Math.log10(OBJECTS[bi].d), bi, time);
+    this.background(Math.log10(this.list[bi].d), bi, time);
     this.renderer.render(this.scene, this.camera);
 
-    const small = { index: si, x: xs, y: -yOff, r, ext: this.ext(OBJECTS[si]) };
-    const big = { index: bi, x: xb, y: -yOff, r: R, ext: this.ext(OBJECTS[bi]) };
+    const small = { index: si, x: xs, y: -yOff, r, ext: this.ext(this.list[si]) };
+    const big = { index: bi, x: xb, y: -yOff, r: R, ext: this.ext(this.list[bi]) };
     let inset: { x: number; y: number; size: number; zoom: number } | null = null;
 
     if (needInset) {
       // A magnifier floating above the tiny object's true position.
       const cx = Math.max(xs, -w / 2 + 12 + size / 2);
       const cy = yOff + 40 + size / 2;
-      const ir = (size * 0.36) / Math.max(Math.min(this.ext(OBJECTS[si]), 1.6), this.visualExt(OBJECTS[si]) * 0.95);
+      const ir = (size * 0.36) / Math.max(Math.min(this.ext(this.list[si]), 1.6), this.visualExt(this.list[si]) * 0.95);
       this.meshes[bi]!.visible = false;
       this.place(si, cx, cy, ir, time);
       const rd = this.renderer;
