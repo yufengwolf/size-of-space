@@ -34,12 +34,21 @@ OBJECTS = [
     ("quark", "conceptual illustration of three tiny glowing point particles "
               "(one cobalt blue, one emerald green, one crimson red) tightly bound in a "
               "shimmering quantum energy haze with fine sparks, representing quarks"),
+    ("alpha-particle", "alpha particle as a helium-4 nucleus: a tight cluster of four "
+                       "glowing nucleon spheres (two warm red protons and two neutral "
+                       "silver-grey neutrons) bound in a compact tetrahedral arrangement"),
     ("proton", "conceptual illustration of a proton: three glowing quark spheres "
                "(red, green, blue) bound together by swirling streams of gluon energy "
                "forming a bright translucent spherical bundle"),
     ("electron", "conceptual illustration of an electron: a glowing blue-white fuzzy "
                  "probability cloud, soft luminous sphere with wispy energy trails "
                  "orbiting around it"),
+    ("gamma-ray", "gamma ray: a single high-energy photon depicted as a tight brilliant "
+                  "violet-white sinusoidal electromagnetic wave packet with crisp "
+                  "closely spaced oscillations, pure luminous energy beam"),
+    ("x-ray", "X-ray: an electromagnetic wave depicted as a smooth glowing cyan-blue "
+              "sinusoidal wave with medium wavelength, elegant luminous ripple trail, "
+              "scientific wave visualization"),
     ("hydrogen", "hydrogen atom visualization: a tiny bright red-white proton sphere at "
                  "the center and exactly one small glowing blue electron on a single "
                  "faint translucent elliptical orbital ring around it, mostly empty space"),
@@ -60,25 +69,10 @@ OBJECTS = [
                    "made of round protruding capsomere units, pale slate-blue surface "
                    "glowing softly from within, absolutely no text, no letters, no "
                    "numbers, no symbols on or inside the shell"),
-    ("influenza", "influenza virus: spherical fatty envelope studded with dense red and "
-                  "yellow mushroom-shaped hemagglutinin and neuraminidase spike "
-                  "proteins, translucent membrane"),
     ("sars-cov-2", "SARS-CoV-2 coronavirus: spherical grey-green translucent envelope "
                    "with a crown of red club-shaped spike proteins protruding all around"),
-    ("sars-cov-1", "SARS-CoV-1 coronavirus: spherical olive-tan translucent envelope "
-                   "with a crown of golden-yellow club-shaped spike proteins protruding "
-                   "all around, slightly slimmer spikes than SARS-CoV-2"),
-    ("hiv", "HIV virion: spherical olive-green fatty envelope studded with sparse "
-            "small knob-like proteins, cut open to reveal a distinctive cone-shaped "
-            "dark red capsid core inside holding RNA strands"),
     ("t4-phage", "bacteriophage T4: hexagonal protein head, contractile tail sheath, "
                  "baseplate and six thin leg-like tail fibres, scientific render"),
-    ("tmv", "tobacco mosaic virus: straight rigid cylindrical rod, helical capsid of "
-            "stacked round yellow-brown protein subunits, faint spiral RNA visible "
-            "inside the hollow core"),
-    ("ebola", "Ebola virus: long filamentous thread-like virion with a curved "
-              "shepherd's-crook hook at one end, oily iridescent sheen, dense coiled "
-              "ribonucleoprotein core visible inside the envelope"),
     ("ecoli", "Escherichia coli bacterium: translucent green rod-shaped cell with many "
               "wavy hair-like flagella and short fimbriae sprouting from its surface"),
     ("yeast", "yeast cell: oval translucent golden single-celled fungus with a smaller "
@@ -89,8 +83,11 @@ OBJECTS = [
                "spiky protrusions, detailed rugged exine surface texture"),
     ("amoeba", "amoeba: translucent grey-blue jelly-like single cell with flowing "
                "rounded pseudopods, visible darker nucleus and small vacuoles inside"),
+    ("hand", "photorealistic 3D render of a single human hand, palm facing the camera, "
+             "five fingers naturally spread open, anatomically accurate skin texture and "
+             "fingernails, studio lighting, sculptural realism, not a drawing, not a "
+             "painting, not a handprint"),
 ]
-
 
 def gen_raw(name, prompt):
     body = {"model": MODEL, "prompt": "%s. %s" % (prompt, STYLE),

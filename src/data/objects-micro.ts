@@ -32,6 +32,16 @@ export const MICRO: SpaceObject[] = [
     },
   },
   {
+    id: 'alpha-particle', d: 3.4e-15, kind: 'silhouette', cat: 'quantum', dist: null, wiki: 'Alpha_particle',
+    look: { c: ['#a84a28', '#e89666', '#ffe0c0'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_alpha-particle.png'], seed: 2 },
+    name: { en: 'Alpha particle', ru: 'Альфа-частица', zh: 'α 粒子' },
+    fact: {
+      en: 'A helium nucleus: two protons and two neutrons, about 3.4 femtometres across. Rutherford fired these at gold foil in 1909 and found the atomic nucleus — most of the alpha particles sailed straight through empty space.',
+      ru: 'Ядро гелия: два протона и два нейтрона, около 3,4 фемтометра. В 1909 году Резерфорд обстрелял ими золотую фольгу и открыл атомное ядро: большинство альфа-частиц пролетели сквозь пустоту.',
+      zh: '氦原子核：2 个质子加 2 个中子，直径约 3.4 飞米。1909 年卢瑟福用它轰击金箔，由此发现原子核——绝大多数 α 粒子直接穿过了空荡荡的原子。',
+    },
+  },
+  {
     id: 'electron', d: 5.64e-15, kind: 'silhouette', cat: 'quantum', dist: null, wiki: 'Electron',
     look: { c: ['#10304a', '#4fc3ff', '#d8f6ff'], p: [0.4, 0.2, 0.35, 0], ext: 1.1, tex: ['shape_electron.png'], seed: 5 },
     name: { en: 'Electron', ru: 'Электрон', zh: '电子' },
@@ -39,6 +49,26 @@ export const MICRO: SpaceObject[] = [
       en: 'Shown here at its classical radius (2.8 fm). In quantum mechanics it has no hard surface at all — it is a spread-out probability cloud, and experiments find it point-like below 10⁻¹⁹ m.',
       ru: 'Здесь показан его классический радиус (2,8 фм). В квантовой механике у электрона вообще нет твёрдой поверхности: это облако вероятности, а опыты не находят в нём структуры до 10⁻¹⁹ м.',
       zh: '图中取经典电子半径（2.8 飞米）。量子力学里它根本没有硬表面，而是一团概率云；实验至今未发现小于 10⁻¹⁹ 米的内部结构。',
+    },
+  },
+  {
+    id: 'gamma-ray', d: 1e-12, kind: 'silhouette', cat: 'quantum', dist: null, wiki: 'Gamma_ray',
+    look: { c: ['#4a2b8a', '#b478ff', '#f0e0ff'], p: [0.4, 0.2, 0.35, 0], ext: 1.1, tex: ['shape_gamma-ray.png'], seed: 6 },
+    name: { en: 'Gamma ray', ru: 'Гамма-излучение', zh: 'γ 射线' },
+    fact: {
+      en: 'The shortest-wavelength light in the universe, under a picometre — a trillion times shorter than visible light. Born in radioactive decay, nuclear reactions and the most violent events in the cosmos.',
+      ru: 'Самое коротковолновое излучение во Вселенной: короче пикометра, в триллион раз короче видимого света. Рождается при радиоактивном распаде, ядерных реакциях и самых бурных космических событиях.',
+      zh: '宇宙中波长最短的光，不足 1 皮米——比可见光短约一万亿倍。诞生于放射性衰变、核反应与宇宙中最剧烈的爆发现场。',
+    },
+  },
+  {
+    id: 'x-ray', d: 1e-11, kind: 'silhouette', cat: 'quantum', dist: null, wiki: 'X-ray',
+    look: { c: ['#1c587a', '#5ec8f0', '#dcf8ff'], p: [0.4, 0.2, 0.35, 0], ext: 1.1, tex: ['shape_x-ray.png'], seed: 8 },
+    name: { en: 'X-ray', ru: 'Рентгеновские лучи', zh: 'X 射线' },
+    fact: {
+      en: 'A wave about ten picometres long — roughly the spacing between atoms in a crystal. Discovered by Röntgen in 1895, it slips through soft tissue but is stopped by bone, and can reveal the double helix of DNA.',
+      ru: 'Волна длиной около десяти пикометров — примерно расстояние между атомами в кристалле. Открытые Рёнтгеном в 1895 году, лучи проходят сквозь мягкие ткани, но задерживаются костями и способны показать двойную спираль ДНК.',
+      zh: '波长约 10 皮米，与晶体里原子间距相当。伦琴 1895 年发现，它能穿过软组织却被骨骼挡住，还能照出 DNA 的双螺旋结构。',
     },
   },
   {
@@ -102,26 +132,6 @@ export const MICRO: SpaceObject[] = [
     },
   },
   {
-    id: 'influenza', d: 1e-7, kind: 'silhouette', cat: 'virus', dist: null, wiki: 'Influenza_A_virus',
-    look: { c: ['#7a4258', '#d48aa0', '#ffe0e8'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_influenza.png'], seed: 23 },
-    name: { en: 'Influenza virus', ru: 'Вирус гриппа', zh: '流感病毒' },
-    fact: {
-      en: 'About 100 nanometres across, wrapped in a fatty envelope studded with haemagglutinin spikes. Those spikes change so often that a new flu vaccine is needed every year.',
-      ru: 'Около 100 нанометров, окружённый жировой оболочкой с шипами гемагглютинина. Эти шипы меняются так часто, что вакцину от гриппа обновляют каждый год.',
-      zh: '直径约 100 纳米，外套一层脂质膜，表面布满血凝素刺突。刺突变得太快，所以流感疫苗每年都要重做。',
-    },
-  },
-  {
-    id: 'sars-cov-1', d: 1.1e-7, kind: 'silhouette', cat: 'virus', dist: null, wiki: 'SARS-CoV-1',
-    look: { c: ['#7a5a18', '#d4a832', '#ffe8b8'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_sars-cov-1.png'], seed: 28 },
-    name: { en: 'SARS virus', ru: 'Вирус SARS', zh: 'SARS 病毒' },
-    fact: {
-      en: 'The coronavirus behind the 2003 SARS outbreak, about 110 nanometres wide. Its jump from bats to humans killed nearly one in ten infected people — until isolation stopped it within eight months.',
-      ru: 'Коронавирус вспышки атипичной пневмонии 2003 года, около 110 нанометров. Его переход от летучих мышей к людям убивал почти каждого десятого — пока изоляция не остановила его за восемь месяцев.',
-      zh: '2003 年「非典」疫情的元凶，直径约 110 纳米。它从蝙蝠跳到人类，感染者约十分之一死亡——靠隔离在八个月内被彻底阻断。',
-    },
-  },
-  {
     id: 'sars-cov-2', d: 1.2e-7, kind: 'silhouette', cat: 'virus', dist: null, wiki: 'SARS-CoV-2',
     look: { c: ['#6b3546', '#d47282', '#ffd4c2'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_sars-cov-2.png'], seed: 29 },
     name: { en: 'SARS-CoV-2', ru: 'SARS-CoV-2', zh: '新冠病毒' },
@@ -132,16 +142,6 @@ export const MICRO: SpaceObject[] = [
     },
   },
   {
-    id: 'hiv', d: 1.3e-7, kind: 'silhouette', cat: 'virus', dist: null, wiki: 'HIV',
-    look: { c: ['#4a5a2c', '#9cba58', '#e8f4c4'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_hiv.png'], seed: 30 },
-    name: { en: 'HIV', ru: 'ВИЧ', zh: '艾滋病毒' },
-    fact: {
-      en: 'A retrovirus about 120 nanometres wide that attacks the immune cells meant to defend you. Its cone-shaped core carries an enzyme that rewrites RNA into DNA — the trick that lets it hide in your genome for life.',
-      ru: 'Ретровирус шириной около 120 нанометров, атакующий клетки иммунитета. В его конусном сердечнике фермент, переписывающий РНК в ДНК, — трюк, позволяющий ему пожизненно прятаться в геноме.',
-      zh: '直径约 120 纳米的逆转录病毒，专门攻击本该保卫你的免疫细胞。锥形核心里装着一种把 RNA 改写成 DNA 的酶——正是这招让它能在你的基因组里潜伏一生。',
-    },
-  },
-  {
     id: 't4-phage', d: 2.2e-7, kind: 'silhouette', cat: 'virus', dist: null, wiki: 'Bacteriophage_T4',
     look: { c: ['#4a6b72', '#9fc4c2', '#d8fff4'], p: [0.5, 0.3, 0.4, 0], ext: 1.1, tex: ['shape_t4phage.png'], seed: 31 },
     name: { en: 'T4 bacteriophage', ru: 'Бактериофаг T4', zh: 'T4 噬菌体' },
@@ -149,26 +149,6 @@ export const MICRO: SpaceObject[] = [
       en: 'A virus that hunts bacteria: a hexagonal head full of DNA, a spring-loaded tail and six landing legs. It looks like a lunar lander only 200 nanometres tall.',
       ru: 'Вирус-охотник на бактерий: шестиугольная голова с ДНК, пружинный хвост и шесть опор. Выглядит как лунный модуль ростом всего 200 нанометров.',
       zh: '捕食细菌的病毒：六边形头部装满 DNA，带弹簧尾鞘和六条着陆足。活像个只有 200 纳米高的登月舱。',
-    },
-  },
-  {
-    id: 'tmv', d: 3e-7, kind: 'silhouette', cat: 'virus', dist: null, wiki: 'Tobacco_mosaic_virus',
-    look: { c: ['#6e5a20', '#c4a040', '#ffefc0'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_tmv.png'], seed: 32 },
-    name: { en: 'Tobacco mosaic virus', ru: 'Вирус табачной мозаики', zh: '烟草花叶病毒' },
-    fact: {
-      en: 'The first virus ever discovered (1898): a rigid 300-nanometre rod of 2,130 identical protein spirals around an RNA coil. It crippled tobacco crops and launched the whole science of virology.',
-      ru: 'Первый открытый вирус (1898): жёсткий стержень 300 нанометров из 2130 одинаковых белков, спиралями обвитых вокруг РНК. Он губил табачные поля и дал начало всей вирусологии.',
-      zh: '人类发现的第一个病毒（1898 年）：300 纳米的刚性杆，由 2130 个相同蛋白螺旋盘绕一条 RNA 组成。它曾重创烟草种植业，也开创了整个病毒学。',
-    },
-  },
-  {
-    id: 'ebola', d: 9.7e-7, kind: 'silhouette', cat: 'virus', dist: null, wiki: 'Ebola',
-    look: { c: ['#3c5868', '#7ea8b8', '#dcf2ff'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_ebola.png'], seed: 34 },
-    name: { en: 'Ebola virus', ru: 'Вирус Эбола', zh: '埃博拉病毒' },
-    fact: {
-      en: 'A filovirus: a thread about a micron long, often curled like a shepherd’s crook. Outbreaks since 1976 have killed 25–90% of those infected, making it one of the deadliest viruses known.',
-      ru: 'Филовирус: нить длиной около микрона, часто изогнутая крюком. Вспышки с 1976 года убивали от 25 до 90 процентов заражённых — один из самых смертельных известных вирусов.',
-      zh: '丝状病毒：长约 1 微米的细丝，末端常弯成牧羊人手杖的钩状。1976 年以来的历次疫情致死率在 25%–90% 之间，是已知最致命的病毒之一。',
     },
   },
   {
