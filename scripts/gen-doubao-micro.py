@@ -40,15 +40,17 @@ OBJECTS = [
     ("electron", "conceptual illustration of an electron: a glowing blue-white fuzzy "
                  "probability cloud, soft luminous sphere with wispy energy trails "
                  "orbiting around it"),
-    ("hydrogen", "hydrogen atom visualization: a tiny bright nucleus at the center and "
-                 "one electron as a glowing point on a faint translucent orbital shell, "
-                 "mostly empty space"),
-    ("water-molecule", "water molecule H2O ball-and-stick model: one large glossy red "
-                       "oxygen atom bonded to two smaller white hydrogen atoms bent at "
-                       "104.5 degrees, thin silver bonds"),
-    ("glucose", "glucose molecule as a colorful ball-and-stick model: six-membered "
-                "carbon ring with hydroxyl branches, grey carbon, red oxygen and white "
-                "hydrogen atoms, glossy"),
+    ("hydrogen", "hydrogen atom visualization: a tiny bright red-white proton sphere at "
+                 "the center and exactly one small glowing blue electron on a single "
+                 "faint translucent elliptical orbital ring around it, mostly empty space"),
+    ("water-molecule", "water molecule H2O ball-and-stick model: exactly one large "
+                       "glossy red oxygen atom covalently bonded to exactly two smaller "
+                       "white hydrogen atoms, forming a bent V shape with a 104.5 degree "
+                       "angle, thin silver bonds, no other atoms present"),
+    ("glucose", "glucose molecule as a colorful ball-and-stick model: a six-membered "
+                "pyranose ring made of five grey carbon atoms and one red oxygen atom, "
+                "each carbon carrying small red and white hydroxyl and hydrogen groups "
+                "branching outward, glossy scientific render"),
     ("dna", "DNA double helix, elegant glossy molecular model, two twisting sugar "
             "backbones in soft blue with pink base-pair rungs between them"),
     ("ribosome", "ribosome molecular machine: two interlocking lobed blobs of RNA and "
@@ -56,12 +58,27 @@ OBJECTS = [
                  "surface with a bright messenger RNA strand threading through"),
     ("poliovirus", "poliovirus: a small icosahedral protein capsid, geometric shell "
                    "made of round protruding capsomere units, pale slate-blue surface "
-                   "with a faint glow of RNA inside"),
+                   "glowing softly from within, absolutely no text, no letters, no "
+                   "numbers, no symbols on or inside the shell"),
     ("influenza", "influenza virus: spherical fatty envelope studded with dense red and "
                   "yellow mushroom-shaped hemagglutinin and neuraminidase spike "
                   "proteins, translucent membrane"),
     ("sars-cov-2", "SARS-CoV-2 coronavirus: spherical grey-green translucent envelope "
                    "with a crown of red club-shaped spike proteins protruding all around"),
+    ("sars-cov-1", "SARS-CoV-1 coronavirus: spherical olive-tan translucent envelope "
+                   "with a crown of golden-yellow club-shaped spike proteins protruding "
+                   "all around, slightly slimmer spikes than SARS-CoV-2"),
+    ("hiv", "HIV virion: spherical olive-green fatty envelope studded with sparse "
+            "small knob-like proteins, cut open to reveal a distinctive cone-shaped "
+            "dark red capsid core inside holding RNA strands"),
+    ("t4-phage", "bacteriophage T4: hexagonal protein head, contractile tail sheath, "
+                 "baseplate and six thin leg-like tail fibres, scientific render"),
+    ("tmv", "tobacco mosaic virus: straight rigid cylindrical rod, helical capsid of "
+            "stacked round yellow-brown protein subunits, faint spiral RNA visible "
+            "inside the hollow core"),
+    ("ebola", "Ebola virus: long filamentous thread-like virion with a curved "
+              "shepherd's-crook hook at one end, oily iridescent sheen, dense coiled "
+              "ribonucleoprotein core visible inside the envelope"),
     ("ecoli", "Escherichia coli bacterium: translucent green rod-shaped cell with many "
               "wavy hair-like flagella and short fimbriae sprouting from its surface"),
     ("yeast", "yeast cell: oval translucent golden single-celled fungus with a smaller "

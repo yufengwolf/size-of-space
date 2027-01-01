@@ -112,6 +112,16 @@ export const MICRO: SpaceObject[] = [
     },
   },
   {
+    id: 'sars-cov-1', d: 1.1e-7, kind: 'silhouette', cat: 'virus', dist: null, wiki: 'SARS-CoV-1',
+    look: { c: ['#7a5a18', '#d4a832', '#ffe8b8'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_sars-cov-1.png'], seed: 28 },
+    name: { en: 'SARS virus', ru: 'Вирус SARS', zh: 'SARS 病毒' },
+    fact: {
+      en: 'The coronavirus behind the 2003 SARS outbreak, about 110 nanometres wide. Its jump from bats to humans killed nearly one in ten infected people — until isolation stopped it within eight months.',
+      ru: 'Коронавирус вспышки атипичной пневмонии 2003 года, около 110 нанометров. Его переход от летучих мышей к людям убивал почти каждого десятого — пока изоляция не остановила его за восемь месяцев.',
+      zh: '2003 年「非典」疫情的元凶，直径约 110 纳米。它从蝙蝠跳到人类，感染者约十分之一死亡——靠隔离在八个月内被彻底阻断。',
+    },
+  },
+  {
     id: 'sars-cov-2', d: 1.2e-7, kind: 'silhouette', cat: 'virus', dist: null, wiki: 'SARS-CoV-2',
     look: { c: ['#6b3546', '#d47282', '#ffd4c2'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_sars-cov-2.png'], seed: 29 },
     name: { en: 'SARS-CoV-2', ru: 'SARS-CoV-2', zh: '新冠病毒' },
@@ -122,6 +132,16 @@ export const MICRO: SpaceObject[] = [
     },
   },
   {
+    id: 'hiv', d: 1.3e-7, kind: 'silhouette', cat: 'virus', dist: null, wiki: 'HIV',
+    look: { c: ['#4a5a2c', '#9cba58', '#e8f4c4'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_hiv.png'], seed: 30 },
+    name: { en: 'HIV', ru: 'ВИЧ', zh: '艾滋病毒' },
+    fact: {
+      en: 'A retrovirus about 120 nanometres wide that attacks the immune cells meant to defend you. Its cone-shaped core carries an enzyme that rewrites RNA into DNA — the trick that lets it hide in your genome for life.',
+      ru: 'Ретровирус шириной около 120 нанометров, атакующий клетки иммунитета. В его конусном сердечнике фермент, переписывающий РНК в ДНК, — трюк, позволяющий ему пожизненно прятаться в геноме.',
+      zh: '直径约 120 纳米的逆转录病毒，专门攻击本该保卫你的免疫细胞。锥形核心里装着一种把 RNA 改写成 DNA 的酶——正是这招让它能在你的基因组里潜伏一生。',
+    },
+  },
+  {
     id: 't4-phage', d: 2.2e-7, kind: 'silhouette', cat: 'virus', dist: null, wiki: 'Bacteriophage_T4',
     look: { c: ['#4a6b72', '#9fc4c2', '#d8fff4'], p: [0.5, 0.3, 0.4, 0], ext: 1.1, tex: ['shape_t4phage.png'], seed: 31 },
     name: { en: 'T4 bacteriophage', ru: 'Бактериофаг T4', zh: 'T4 噬菌体' },
@@ -129,6 +149,26 @@ export const MICRO: SpaceObject[] = [
       en: 'A virus that hunts bacteria: a hexagonal head full of DNA, a spring-loaded tail and six landing legs. It looks like a lunar lander only 200 nanometres tall.',
       ru: 'Вирус-охотник на бактерий: шестиугольная голова с ДНК, пружинный хвост и шесть опор. Выглядит как лунный модуль ростом всего 200 нанометров.',
       zh: '捕食细菌的病毒：六边形头部装满 DNA，带弹簧尾鞘和六条着陆足。活像个只有 200 纳米高的登月舱。',
+    },
+  },
+  {
+    id: 'tmv', d: 3e-7, kind: 'silhouette', cat: 'virus', dist: null, wiki: 'Tobacco_mosaic_virus',
+    look: { c: ['#6e5a20', '#c4a040', '#ffefc0'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_tmv.png'], seed: 32 },
+    name: { en: 'Tobacco mosaic virus', ru: 'Вирус табачной мозаики', zh: '烟草花叶病毒' },
+    fact: {
+      en: 'The first virus ever discovered (1898): a rigid 300-nanometre rod of 2,130 identical protein spirals around an RNA coil. It crippled tobacco crops and launched the whole science of virology.',
+      ru: 'Первый открытый вирус (1898): жёсткий стержень 300 нанометров из 2130 одинаковых белков, спиралями обвитых вокруг РНК. Он губил табачные поля и дал начало всей вирусологии.',
+      zh: '人类发现的第一个病毒（1898 年）：300 纳米的刚性杆，由 2130 个相同蛋白螺旋盘绕一条 RNA 组成。它曾重创烟草种植业，也开创了整个病毒学。',
+    },
+  },
+  {
+    id: 'ebola', d: 9.7e-7, kind: 'silhouette', cat: 'virus', dist: null, wiki: 'Ebola',
+    look: { c: ['#3c5868', '#7ea8b8', '#dcf2ff'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_ebola.png'], seed: 34 },
+    name: { en: 'Ebola virus', ru: 'Вирус Эбола', zh: '埃博拉病毒' },
+    fact: {
+      en: 'A filovirus: a thread about a micron long, often curled like a shepherd’s crook. Outbreaks since 1976 have killed 25–90% of those infected, making it one of the deadliest viruses known.',
+      ru: 'Филовирус: нить длиной около микрона, часто изогнутая крюком. Вспышки с 1976 года убивали от 25 до 90 процентов заражённых — один из самых смертельных известных вирусов.',
+      zh: '丝状病毒：长约 1 微米的细丝，末端常弯成牧羊人手杖的钩状。1976 年以来的历次疫情致死率在 25%–90% 之间，是已知最致命的病毒之一。',
     },
   },
   {
