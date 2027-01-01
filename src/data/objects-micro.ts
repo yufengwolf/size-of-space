@@ -12,8 +12,8 @@ const NM = 1e-9;
 
 export const MICRO: SpaceObject[] = [
   {
-    id: 'quark', d: 1e-18, kind: 'quantum', cat: 'quantum', dist: null, wiki: 'Quark',
-    look: { c: ['#3a1e7a', '#b95cff', '#ffe0ff'], p: [1.6, 0, 3, 0], ext: 2.1, seed: 1 },
+    id: 'quark', d: 1e-18, kind: 'silhouette', cat: 'quantum', dist: null, wiki: 'Quark',
+    look: { c: ['#3a1e7a', '#b95cff', '#ffe0ff'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_quark.png'], seed: 1 },
     name: { en: 'Quark', ru: 'Кварк', zh: '夸克' },
     fact: {
       en: 'The smallest known building blocks of matter — no smaller than 10⁻¹⁸ metres as far as experiments can tell. They are never found alone: confinement locks them inside protons and neutrons.',
@@ -22,8 +22,8 @@ export const MICRO: SpaceObject[] = [
     },
   },
   {
-    id: 'proton', d: 1.68e-15, kind: 'quantum', cat: 'quantum', dist: null, wiki: 'Proton',
-    look: { c: ['#2b1b6e', '#8c7bff', '#ffd2a8'], p: [0.4, 0, 5, 0], ext: 1.7, seed: 3 },
+    id: 'proton', d: 1.68e-15, kind: 'silhouette', cat: 'quantum', dist: null, wiki: 'Proton',
+    look: { c: ['#2b1b6e', '#8c7bff', '#ffd2a8'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_proton.png'], seed: 3 },
     name: { en: 'Proton', ru: 'Протон', zh: '质子' },
     fact: {
       en: 'Three quarks bound by gluons, just 1.7 femtometres across — yet it carries almost all the mass of an atom. Almost all of that mass is the energy of the gluon field, not the quarks themselves.',
@@ -32,8 +32,8 @@ export const MICRO: SpaceObject[] = [
     },
   },
   {
-    id: 'electron', d: 5.64e-15, kind: 'quantum', cat: 'quantum', dist: null, wiki: 'Electron',
-    look: { c: ['#10304a', '#4fc3ff', '#d8f6ff'], p: [1.2, 0, 4, 0], ext: 2.0, seed: 5 },
+    id: 'electron', d: 5.64e-15, kind: 'silhouette', cat: 'quantum', dist: null, wiki: 'Electron',
+    look: { c: ['#10304a', '#4fc3ff', '#d8f6ff'], p: [0.4, 0.2, 0.35, 0], ext: 1.1, tex: ['shape_electron.png'], seed: 5 },
     name: { en: 'Electron', ru: 'Электрон', zh: '电子' },
     fact: {
       en: 'Shown here at its classical radius (2.8 fm). In quantum mechanics it has no hard surface at all — it is a spread-out probability cloud, and experiments find it point-like below 10⁻¹⁹ m.',
@@ -42,8 +42,8 @@ export const MICRO: SpaceObject[] = [
     },
   },
   {
-    id: 'hydrogen', d: 1.06e-10, kind: 'atom', cat: 'atom', dist: null, wiki: 'Hydrogen_atom',
-    look: { c: ['#21406e', '#7cc2ff', '#fff0c4'], ext: 1.5, seed: 7 },
+    id: 'hydrogen', d: 1.06e-10, kind: 'silhouette', cat: 'atom', dist: null, wiki: 'Hydrogen_atom',
+    look: { c: ['#21406e', '#7cc2ff', '#fff0c4'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_hydrogen.png'], seed: 7 },
     name: { en: 'Hydrogen atom', ru: 'Атом водорода', zh: '氢原子' },
     fact: {
       en: 'One proton and one electron, about 0.1 nanometres across — the simplest atom and 75% of all ordinary matter in the universe. The empty space inside it is almost perfect vacuum.',
@@ -52,8 +52,8 @@ export const MICRO: SpaceObject[] = [
     },
   },
   {
-    id: 'water-molecule', d: 2.8e-10, kind: 'molecule', cat: 'molecule', dist: null, wiki: 'Water',
-    look: { c: ['#3b72c4', '#a8d8ff', '#e8f6ff'], p: [0, 0, 0, 0], ext: 1.3, seed: 9 },
+    id: 'water-molecule', d: 2.8e-10, kind: 'silhouette', cat: 'molecule', dist: null, wiki: 'Water',
+    look: { c: ['#3b72c4', '#a8d8ff', '#e8f6ff'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_water-molecule.png'], seed: 9 },
     name: { en: 'Water molecule', ru: 'Молекула воды', zh: '水分子' },
     fact: {
       en: 'Two hydrogens and one oxygen bent at 104.5°, about a quarter of a nanometre wide. That tiny bend makes water polar — and gives it surface tension, ice that floats, and life itself.',
@@ -62,8 +62,8 @@ export const MICRO: SpaceObject[] = [
     },
   },
   {
-    id: 'glucose', d: 1e-9, kind: 'molecule', cat: 'molecule', dist: null, wiki: 'Glucose',
-    look: { c: ['#b88a52', '#f0d8a8', '#fff2d6'], p: [2, 0, 0, 0], ext: 1.3, seed: 11 },
+    id: 'glucose', d: 1e-9, kind: 'silhouette', cat: 'molecule', dist: null, wiki: 'Glucose',
+    look: { c: ['#b88a52', '#f0d8a8', '#fff2d6'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_glucose.png'], seed: 11 },
     name: { en: 'Glucose', ru: 'Глюкоза', zh: '葡萄糖' },
     fact: {
       en: 'A six-carbon ring roughly one nanometre across — the fuel every cell in your body burns. A single human cell consumes millions of these molecules every second.',
@@ -72,8 +72,8 @@ export const MICRO: SpaceObject[] = [
     },
   },
   {
-    id: 'dna', d: 2e-9, kind: 'molecule', cat: 'molecule', dist: null, wiki: 'DNA',
-    look: { c: ['#4d8ce8', '#e87aa8', '#d8e8ff'], p: [1, 0, 0, 0], ext: 1.3, seed: 13 },
+    id: 'dna', d: 2e-9, kind: 'silhouette', cat: 'molecule', dist: null, wiki: 'DNA',
+    look: { c: ['#4d8ce8', '#e87aa8', '#d8e8ff'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_dna.png'], seed: 13 },
     name: { en: 'DNA double helix', ru: 'Двойная спираль ДНК', zh: 'DNA 双螺旋' },
     fact: {
       en: 'Two nanometres wide, yet it stores the entire instruction book for an organism. Unwound, the DNA in one human cell would stretch about two metres long.',
@@ -82,8 +82,8 @@ export const MICRO: SpaceObject[] = [
     },
   },
   {
-    id: 'ribosome', d: 2.5e-8, kind: 'cell', cat: 'molecule', dist: null, wiki: 'Ribosome',
-    look: { c: ['#78605c', '#c9a89c', '#f4e2cf'], p: [0, 0.25, 0.25, 1], ext: 1.3, seed: 17 },
+    id: 'ribosome', d: 2.5e-8, kind: 'silhouette', cat: 'molecule', dist: null, wiki: 'Ribosome',
+    look: { c: ['#78605c', '#c9a89c', '#f4e2cf'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_ribosome.png'], seed: 17 },
     name: { en: 'Ribosome', ru: 'Рибосома', zh: '核糖体' },
     fact: {
       en: 'A 25-nanometre molecular machine made of RNA and protein. It reads DNA transcripts and stitches amino acids into proteins — millions of these factories run inside every cell.',
@@ -92,8 +92,8 @@ export const MICRO: SpaceObject[] = [
     },
   },
   {
-    id: 'poliovirus', d: 3e-8, kind: 'capsid', cat: 'virus', dist: null, wiki: 'Poliovirus',
-    look: { c: ['#5a7d9c', '#adc8dc', '#eef6ff'], p: [12, 0.25, 0, 0.2], ext: 1.35, seed: 19 },
+    id: 'poliovirus', d: 3e-8, kind: 'silhouette', cat: 'virus', dist: null, wiki: 'Poliovirus',
+    look: { c: ['#5a7d9c', '#adc8dc', '#eef6ff'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_poliovirus.png'], seed: 19 },
     name: { en: 'Poliovirus', ru: 'Вирус полиомиелита', zh: '脊髓灰质炎病毒' },
     fact: {
       en: 'One of the smallest viruses known: a 30-nanometre protein shell protecting a single strand of RNA. Under an electron microscope it looks like a tiny geometric jewel.',
@@ -102,8 +102,8 @@ export const MICRO: SpaceObject[] = [
     },
   },
   {
-    id: 'influenza', d: 1e-7, kind: 'capsid', cat: 'virus', dist: null, wiki: 'Influenza_A_virus',
-    look: { c: ['#7a4258', '#d48aa0', '#ffe0e8'], p: [14, 0.45, 1, 0.4], ext: 1.55, seed: 23 },
+    id: 'influenza', d: 1e-7, kind: 'silhouette', cat: 'virus', dist: null, wiki: 'Influenza_A_virus',
+    look: { c: ['#7a4258', '#d48aa0', '#ffe0e8'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_influenza.png'], seed: 23 },
     name: { en: 'Influenza virus', ru: 'Вирус гриппа', zh: '流感病毒' },
     fact: {
       en: 'About 100 nanometres across, wrapped in a fatty envelope studded with haemagglutinin spikes. Those spikes change so often that a new flu vaccine is needed every year.',
@@ -112,8 +112,8 @@ export const MICRO: SpaceObject[] = [
     },
   },
   {
-    id: 'sars-cov-2', d: 1.2e-7, kind: 'capsid', cat: 'virus', dist: null, wiki: 'SARS-CoV-2',
-    look: { c: ['#6b3546', '#d47282', '#ffd4c2'], p: [16, 0.65, 1, 0.6], ext: 1.7, seed: 29 },
+    id: 'sars-cov-2', d: 1.2e-7, kind: 'silhouette', cat: 'virus', dist: null, wiki: 'SARS-CoV-2',
+    look: { c: ['#6b3546', '#d47282', '#ffd4c2'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_sars-cov-2.png'], seed: 29 },
     name: { en: 'SARS-CoV-2', ru: 'SARS-CoV-2', zh: '新冠病毒' },
     fact: {
       en: 'Roughly 120 nanometres wide, its crown of spike proteins gave coronaviruses their name. Its RNA genome is about 30,000 letters long.',
@@ -132,8 +132,8 @@ export const MICRO: SpaceObject[] = [
     },
   },
   {
-    id: 'ecoli', d: 2 * UM, kind: 'bacterium', cat: 'cell', dist: null, wiki: 'Escherichia_coli',
-    look: { c: ['#5c8a58', '#b3d69a', '#e8ffd0'], p: [0, 0, 0, 0], ext: 1.85, seed: 37 },
+    id: 'ecoli', d: 2 * UM, kind: 'silhouette', cat: 'cell', dist: null, wiki: 'Escherichia_coli',
+    look: { c: ['#5c8a58', '#b3d69a', '#e8ffd0'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_ecoli.png'], seed: 37 },
     name: { en: 'E. coli', ru: 'Кишечная палочка', zh: '大肠杆菌' },
     fact: {
       en: 'A two-micrometre rod that propels itself with spinning helical flagella. It divides every 20 minutes in ideal conditions — one cell could fill the Earth in two days.',
@@ -142,8 +142,8 @@ export const MICRO: SpaceObject[] = [
     },
   },
   {
-    id: 'yeast', d: 5 * UM, kind: 'cell', cat: 'cell', dist: null, wiki: 'Yeast',
-    look: { c: ['#9a8152', '#e0c896', '#fff0cc'], p: [0, 0.12, 0.45, 0.6], ext: 1.25, seed: 41 },
+    id: 'yeast', d: 5 * UM, kind: 'silhouette', cat: 'cell', dist: null, wiki: 'Yeast',
+    look: { c: ['#9a8152', '#e0c896', '#fff0cc'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_yeast.png'], seed: 41 },
     name: { en: 'Yeast cell', ru: 'Клетка дрожжей', zh: '酵母细胞' },
     fact: {
       en: 'Five micrometres across — a single-celled fungus that turns sugar into carbon dioxide and alcohol. Humans have used it to bake bread and brew for thousands of years.',
@@ -152,8 +152,8 @@ export const MICRO: SpaceObject[] = [
     },
   },
   {
-    id: 'red-blood-cell', d: 7.5 * UM, kind: 'cell', cat: 'cell', dist: null, wiki: 'Red_blood_cell',
-    look: { c: ['#8f1e26', '#d94b52', '#ffb3a8'], p: [1, 0, 0, 0], ext: 1.2, seed: 43 },
+    id: 'red-blood-cell', d: 7.5 * UM, kind: 'silhouette', cat: 'cell', dist: null, wiki: 'Red_blood_cell',
+    look: { c: ['#8f1e26', '#d94b52', '#ffb3a8'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_red-blood-cell.png'], seed: 43 },
     name: { en: 'Red blood cell', ru: 'Эритроцит', zh: '红细胞' },
     fact: {
       en: 'A 7.5-micrometre biconcave disc with no nucleus, packed with haemoglobin. There are about 25 trillion of them in your body, circling every blood vessel in a couple of minutes.',
@@ -162,8 +162,8 @@ export const MICRO: SpaceObject[] = [
     },
   },
   {
-    id: 'pollen', d: 30 * UM, kind: 'cell', cat: 'cell', dist: null, wiki: 'Pollen',
-    look: { c: ['#b98c2a', '#f0cb5c', '#fff0aa'], p: [0, 0.5, 0.2, 1], ext: 1.3, seed: 47 },
+    id: 'pollen', d: 30 * UM, kind: 'silhouette', cat: 'cell', dist: null, wiki: 'Pollen',
+    look: { c: ['#b98c2a', '#f0cb5c', '#fff0aa'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_pollen.png'], seed: 47 },
     name: { en: 'Pollen grain', ru: 'Пыльца', zh: '花粉粒' },
     fact: {
       en: 'Thirty micrometres across, wrapped in an extraordinarily tough sporopollenin shell that survives fossilisation for hundreds of millions of years. Some travel thousands of kilometres on the wind.',
@@ -182,8 +182,8 @@ export const MICRO: SpaceObject[] = [
     },
   },
   {
-    id: 'amoeba', d: 0.5 * MM, kind: 'cell', cat: 'cell', dist: null, wiki: 'Amoeba',
-    look: { c: ['#4c7c92', '#9cc8d6', '#e4f8ff'], p: [0, 0.95, 0.55, 1], ext: 1.3, seed: 59 },
+    id: 'amoeba', d: 0.5 * MM, kind: 'silhouette', cat: 'cell', dist: null, wiki: 'Amoeba',
+    look: { c: ['#4c7c92', '#9cc8d6', '#e4f8ff'], p: [0.4, 0.2, 0.3, 0], ext: 1.1, tex: ['shape_amoeba.png'], seed: 59 },
     name: { en: 'Amoeba', ru: 'Амёба', zh: '变形虫' },
     fact: {
       en: 'Half a millimetre of shapeless jelly that flows by extending pseudopods. It has no fixed form at all — it literally pours itself around its food.',

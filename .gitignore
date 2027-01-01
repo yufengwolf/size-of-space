@@ -5,3 +5,4 @@ dist
 .vite
 .claude
 .tmp-gen
+.tmp-gen-doubao
