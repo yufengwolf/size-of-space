@@ -1,7 +1,7 @@
 {
   "name": "size-of-space",
-  "version": "1.0.0",
-  "description": "An interactive journey through the scale of the cosmos — from a tiny asteroid to the observable universe.",
+  "version": "1.1.0",
+  "description": "An interactive journey through 206 objects and 45 orders of magnitude — from quarks, atoms and viruses to planets, galaxies and the observable universe.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -15,7 +15,9 @@
     "scale",
     "threejs",
     "webgl",
-    "visualization"
+    "visualization",
+    "microscopic",
+    "physics"
   ],
   "type": "module",
   "dependencies": {

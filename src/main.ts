@@ -74,7 +74,7 @@ const localSegW = () => {
 const SSS = new Set(['sun', 'mercury', 'venus_atmosphere', 'earth_day', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune']);
 const textureCredit = (tex?: string[]) => {
   if (!tex?.length) return '';
-  if (tex[0].startsWith('shape_')) return 'Silhouette: original vector artwork';
+  if (tex[0].startsWith('shape_')) return 'Illustration: AI-generated scientific render';
   return SSS.has(tex[0]) ? 'Texture: Solar System Scope (CC BY 4.0)' : 'Texture: NASA / JPL / USGS (public domain)';
 };
 const EARTH = ACTIVE.find((o) => o.id === 'earth')!;

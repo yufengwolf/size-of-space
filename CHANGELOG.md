@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.1.0: microscopic scale, expanded catalogue and bilingual scopes
+
+An interactive journey through **206 objects and 45 orders of magnitude**, from a quark (10⁻¹⁸ m) to the observable universe (93 billion light-years).
+
+### Highlights
+
+- **Microscopic & everyday scale**: 37 new entries from quarks, protons, electrons, γ/X-ray wavelengths, hydrogen, water, glucose, DNA and ribosomes through poliovirus, SARS-CoV-2, T4 phage, E. coli, yeast, red blood cells, pollen and amoeba, up to ants, butterflies, humans, a city bus and the Burj Khalifa. Toggle with **+ From quarks** (`?scope=all`).
+- **Simplified / Detailed catalogue**: `Simple` (144 objects) and `+ Detailed` (206 objects) modes, remembered locally and auto-upgraded for deep links (`?mode=detail`).
+- **Scientific illustrations** for all 37 microscopic/everyday objects, rendered on transparent backgrounds and checked for structural accuracy (H₂O = 2 H + 1 O, glucose = pyranose ring, etc.).
+- **Expanded cosmic catalogue**: 66 additional objects from the 星野天体数据库 (exoplanets, stars, nebulae, galaxies, black holes, large-scale structures), plus real NASA/USGS surface maps for 14 moons.
+- **Weighted progress axis** so dramatic scale jumps get screen time instead of equal-sized objects being crammed together.
+- **Chinese UI** added alongside English and Russian; glassmorphic layout, new nebula starfield background and the shared Yufeng sidebar.
+
 ## v1.0.0: first release
 
 An interactive journey through the scale of the cosmos: scroll from a 490-metre asteroid to the edge of the observable universe.
