@@ -90,12 +90,21 @@ def main():
     for oid, aid, img, credit, src in rows:
         dst = os.path.join(OUT, f'deepsky_{oid}.webp')
         if oid in EXTRA:
+            import numpy as np
             from PIL import Image
             im = Image.open(src).convert('RGBA')
             w, h = im.size
             s = min(w, h)
             im = im.crop(((w - s) // 2, (h - s) // 2, (w + s) // 2, (h + s) // 2))
             im = im.resize((600, 600), Image.Resampling.LANCZOS)
+            if oid == 'milkyway':
+                # Suppress the concept plate's grey square haze so edges dissolve into the starfield
+                a = np.asarray(im).astype(np.float32)
+                lum = a[..., :3].max(axis=2)
+                k = np.clip((lum - 14) / 46, 0, 1) ** 1.4
+                a[..., :3] *= k[..., None]
+                a[..., 3] *= k
+                im = Image.fromarray(a.astype(np.uint8), 'RGBA')
             im.save(dst, optimize=True)
         else:
             shutil.copyfile(src, dst)

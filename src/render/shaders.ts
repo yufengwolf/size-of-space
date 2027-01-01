@@ -940,13 +940,15 @@ void main() {
   if (uLoaded > 0.01 && edge > 0.0) {
     vec4 t = texture2D(uMap, q * 0.5 + 0.5);
     float br = max(max(t.r, t.g), t.b);
-    float mask = smoothstep(0.012, 0.09, br);
-    float feather = smoothstep(0.0, 0.30, edge);
+    float wob = (noise(vec3(q * 3.5, uSeed * 0.3)) - 0.5) * 0.22;
+    float feather = smoothstep(0.0, 0.70, edge + wob);
+    feather *= feather;
+    float mask = smoothstep(0.025, 0.20, br) * smoothstep(0.0, 0.28, edge);
     float a = t.a * mask * feather * uLoaded;
     float r = length(p);
-    float glow = exp(-r * r * 2.4) * 0.06 * uLoaded;
+    float glow = exp(-r * r * 2.6) * 0.045 * uLoaded * feather;
     vec3 col = mix(t.rgb * (1.06 + uP.x * 0.10), uC2, 0.04) + uC2 * glow;
-    o = vec4(col, clamp(a + glow * 0.5, 0.0, 1.0));
+    o = vec4(col, clamp(a + glow * 0.4, 0.0, 1.0));
   }
   gl_FragColor = vec4(o.rgb, o.a * uAlpha);
 }
