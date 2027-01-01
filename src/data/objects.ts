@@ -1000,8 +1000,8 @@ const BASE: SpaceObject[] = [
     },
   },
   {
-    id: 'milkyway', d: 100000 * LY, kind: 'galaxy', cat: 'galaxy', dist: null, wiki: 'Milky_Way',
-    look: { c: ['#bcd0ff', '#ffe8c0', '#ff6a9a', '#2a1a10'], p: [1, 2, 0.3, 1], q: [0.9, 0.35, 1, 0], ext: 1.15 },
+    id: 'milkyway', d: 100000 * LY, kind: 'deepsky', cat: 'galaxy', dist: null, wiki: 'Milky_Way',
+    look: { c: ['#bcd0ff', '#ffe8c0', '#ff6a9a', '#2a1a10'], p: [1, 0, 0, 0], ext: 1.2, tex: ['deepsky_milkyway.webp'] },
     name: { en: 'Milky Way', ru: 'Млечный Путь', zh: '银河系' },
     fact: {
       en: 'Our home galaxy: 100–400 billion stars. The Sun takes 230 million years to orbit its centre once.',
@@ -1120,8 +1120,8 @@ const BASE: SpaceObject[] = [
     },
   },
   {
-    id: 'universe', d: 93e9 * LY, kind: 'cmb', cat: 'universe', dist: null, wiki: 'Observable_universe',
-    look: { c: ['#1a3aff', '#ff8a2a', '#ffe08a', '#7a1a8a'], ext: 1.1 },
+    id: 'universe', d: 93e9 * LY, kind: 'deepsky', cat: 'universe', dist: null, wiki: 'Observable_universe',
+    look: { c: ['#1a3aff', '#ff8a2a', '#ffe08a', '#7a1a8a'], ext: 1.5, tex: ['deepsky_universe.webp'] },
     name: { en: 'Observable Universe', ru: 'Наблюдаемая Вселенная', zh: '可观测宇宙' },
     fact: {
       en: 'Everything we could ever see: 93 billion light-years across, about 2 trillion galaxies. Its edge is the afterglow of the Big Bang.',

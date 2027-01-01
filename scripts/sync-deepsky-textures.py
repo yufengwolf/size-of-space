@@ -34,6 +34,12 @@ ALIAS = {
 # Duplicate astro ids: assign to the more specific/prominent entry only
 SKIP = {'ring', 'eagle'}
 
+# Additional NASA/ESA plates from docs/assets/backgrounds/ (center-cropped to 600x600)
+EXTRA = {
+    'milkyway': ('backgrounds/galaxy-milky_way.webp', 'NASA/JPL-Caltech · 银河系结构艺术家概念图（非实拍）'),
+    'universe': ('backgrounds/deepsky-observable_universe.webp', 'ESA/NASA · Planck 卫星宇宙微波背景全天图（CMB）'),
+}
+
 
 def load_sos_deep_ids():
     ids = []
@@ -67,6 +73,14 @@ def main():
             print('MISSING FILE', aid, src)
             continue
         rows.append((oid, aid, o['image'], credit, src))
+    for oid, (rel, credit) in EXTRA.items():
+        if any(r[0] == oid for r in rows):
+            continue
+        src = os.path.join(ROOT, '..', 'astro-blog', 'docs', 'assets', rel)
+        if not os.path.exists(src):
+            print('MISSING EXTRA FILE', oid, src)
+            continue
+        rows.append((oid, oid, rel, credit, src))
     for oid, aid, img, credit, src in rows:
         print(f'{oid:16s} <- {aid:16s} {img:34s} {credit}')
     print('TOTAL', len(rows), 'photographic deep-sky images')
@@ -75,7 +89,16 @@ def main():
     credit_map = {}
     for oid, aid, img, credit, src in rows:
         dst = os.path.join(OUT, f'deepsky_{oid}.webp')
-        shutil.copyfile(src, dst)
+        if oid in EXTRA:
+            from PIL import Image
+            im = Image.open(src).convert('RGBA')
+            w, h = im.size
+            s = min(w, h)
+            im = im.crop(((w - s) // 2, (h - s) // 2, (w + s) // 2, (h + s) // 2))
+            im = im.resize((600, 600), Image.Resampling.LANCZOS)
+            im.save(dst, optimize=True)
+        else:
+            shutil.copyfile(src, dst)
         credit_map[oid] = credit
     with open(CREDITS, 'w', encoding='utf-8', newline='\n') as f:
         f.write('// NASA/ESA deep-sky image credits, synced from 星野天体数据库 (astro-blog).\n')

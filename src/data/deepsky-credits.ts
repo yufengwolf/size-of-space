@@ -20,6 +20,7 @@ export const DEEPSKY_CREDITS: Record<string, string> = {
   "m81": "NASA/JPL-Caltech/ESA/Harvard-Smithsonian CfA · M81（GALEX+哈勃+斯皮策合成）",
   "m82": "NASA/JPL-Caltech/SAO/NOAO · M82 可见光 + NuSTAR X 射线合成",
   "m83": "NASA/JPL-Caltech · GALEX 紫外南风车星系 M83",
+  "milkyway": "NASA/JPL-Caltech · 银河系结构艺术家概念图（非实拍）",
   "ngc1300": "NASA/ESA/STScI · 哈勃望远镜 NGC 1300",
   "ngc3372": "NASA/ESA/CSA/STScI · 韦布望远镜船底座星云「宇宙悬崖」",
   "ngc4038": "NASA/ESA/STScI · 哈勃天线星系（NGC 4038/4039）",
@@ -33,5 +34,6 @@ export const DEEPSKY_CREDITS: Record<string, string> = {
   "rosette": "NASA/JPL-Caltech · 斯皮策红外玫瑰星云",
   "smc": "ESA/NASA/JPL-Caltech/CSIRO/NANTEN2 · 小麦哲伦云红外合成（Herschel/Planck/IRAS/COBE）",
   "tarantula": "NASA/CXC/STScI/JPL-Caltech · 蜘蛛星云多波段合成（Chandra+哈勃+斯皮策）",
+  "universe": "ESA/NASA · Planck 卫星宇宙微波背景全天图（CMB）",
   "virgo": "NASA/JPL-Caltech · GALEX 紫外室女座星系团",
 };

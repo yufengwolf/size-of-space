@@ -933,18 +933,20 @@ void main() {
 export const DEEPSKY = /* glsl */ `
 void main() {
   vec2 p = vP;
-  float r = length(p);
+  vec2 q = rot(uP.y) * p;
+  vec2 d = 1.0 - abs(q);
+  float edge = min(d.x, d.y);
   vec4 o = vec4(0.0);
-  if (uLoaded > 0.01 && r < 1.0) {
-    vec2 q = rot(uP.y) * p;
+  if (uLoaded > 0.01 && edge > 0.0) {
     vec4 t = texture2D(uMap, q * 0.5 + 0.5);
     float br = max(max(t.r, t.g), t.b);
-    float mask = smoothstep(0.015, 0.12, br);
-    float feather = smoothstep(1.0, 0.55, r);
+    float mask = smoothstep(0.012, 0.09, br);
+    float feather = smoothstep(0.0, 0.30, edge);
     float a = t.a * mask * feather * uLoaded;
-    float glow = exp(-r * r * 2.4) * 0.10 * uLoaded;
-    vec3 col = mix(t.rgb * (1.06 + uP.x * 0.10), uC2, 0.06) + uC2 * glow;
-    o = vec4(col, clamp(a + glow * 0.6, 0.0, 1.0));
+    float r = length(p);
+    float glow = exp(-r * r * 2.4) * 0.06 * uLoaded;
+    vec3 col = mix(t.rgb * (1.06 + uP.x * 0.10), uC2, 0.04) + uC2 * glow;
+    o = vec4(col, clamp(a + glow * 0.5, 0.0, 1.0));
   }
   gl_FragColor = vec4(o.rgb, o.a * uAlpha);
 }
