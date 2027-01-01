@@ -9,7 +9,6 @@ into public/textures/deepsky_<id>.webp, plus a credit map for the info panel.
 import json
 import os
 import re
-import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -51,6 +50,47 @@ def load_sos_deep_ids():
     return ids
 
 
+def normalise_plate(src, oid):
+    """Center on the bright subject, keep aspect ratio, normalise 90%-energy radius.
+
+    All 36 plates then present their main subject at the same visual fraction of
+    the frame, so neighbouring objects don't jump between "tiny" and "huge".
+    """
+    import numpy as np
+    from PIL import Image
+    im = Image.open(src).convert('RGBA')
+    a = np.asarray(im).astype(np.float32)
+    lum = a[..., :3].max(axis=2)
+    wgt = np.maximum(lum - 25, 0) * (a[..., 3] / 255)
+    tot = wgt.sum()
+    h, w = lum.shape
+    yy, xx = np.mgrid[0:h, 0:w]
+    cx = (xx * wgt).sum() / max(tot, 1)
+    cy = (yy * wgt).sum() / max(tot, 1)
+    rr = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2)
+    idx = np.argsort(rr.ravel())
+    cum = np.cumsum(wgt.ravel()[idx])
+    r90 = rr.ravel()[idx][np.searchsorted(cum, 0.9 * tot)]
+    s = float(np.clip(234 / max(r90, 1), 0.5, 2.0))
+    out = im.resize((round(w * s), round(h * s)), Image.Resampling.LANCZOS)
+    canvas = Image.new('RGBA', (600, 600), (0, 0, 0, 0))
+    canvas.paste(out, (round(300 - cx * s), round(300 - cy * s)))
+    if oid == 'milkyway':
+        # Suppress the concept plate's grey square haze so edges dissolve into the starfield
+        b = np.asarray(canvas).astype(np.float32)
+        l = b[..., :3].max(axis=2)
+        k = np.clip((l - 14) / 46, 0, 1) ** 1.4
+        b[..., :3] *= k[..., None]
+        b[..., 3] *= k
+        canvas = Image.fromarray(b.astype(np.uint8), 'RGBA')
+    # Feather the 600x600 canvas itself so non-square source plates never show a straight edge
+    b = np.asarray(canvas).astype(np.float32)
+    yy, xx = np.mgrid[0:600, 0:600]
+    d = np.minimum(np.minimum(xx, 599 - xx), np.minimum(yy, 599 - yy))
+    b[..., 3] *= np.clip(d / 70, 0, 1) ** 1.5
+    return Image.fromarray(b.astype(np.uint8), 'RGBA')
+
+
 def main():
     write = '--write' in sys.argv
     db = json.load(open(DB, encoding='utf-8'))['objects']
@@ -89,25 +129,7 @@ def main():
     credit_map = {}
     for oid, aid, img, credit, src in rows:
         dst = os.path.join(OUT, f'deepsky_{oid}.webp')
-        if oid in EXTRA:
-            import numpy as np
-            from PIL import Image
-            im = Image.open(src).convert('RGBA')
-            w, h = im.size
-            s = min(w, h)
-            im = im.crop(((w - s) // 2, (h - s) // 2, (w + s) // 2, (h + s) // 2))
-            im = im.resize((600, 600), Image.Resampling.LANCZOS)
-            if oid == 'milkyway':
-                # Suppress the concept plate's grey square haze so edges dissolve into the starfield
-                a = np.asarray(im).astype(np.float32)
-                lum = a[..., :3].max(axis=2)
-                k = np.clip((lum - 14) / 46, 0, 1) ** 1.4
-                a[..., :3] *= k[..., None]
-                a[..., 3] *= k
-                im = Image.fromarray(a.astype(np.uint8), 'RGBA')
-            im.save(dst, optimize=True)
-        else:
-            shutil.copyfile(src, dst)
+        normalise_plate(src, oid).save(dst, optimize=True)
         credit_map[oid] = credit
     with open(CREDITS, 'w', encoding='utf-8', newline='\n') as f:
         f.write('// NASA/ESA deep-sky image credits, synced from 星野天体数据库 (astro-blog).\n')

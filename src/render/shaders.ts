@@ -943,6 +943,7 @@ void main() {
     float wob = (noise(vec3(q * 3.5, uSeed * 0.3)) - 0.5) * 0.22;
     float feather = smoothstep(0.0, 0.70, edge + wob);
     feather *= feather;
+    feather *= smoothstep(1.28, 0.32, length(q));
     float mask = smoothstep(0.025, 0.20, br) * smoothstep(0.0, 0.28, edge);
     float a = t.a * mask * feather * uLoaded;
     float r = length(p);
