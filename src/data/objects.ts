@@ -27,7 +27,8 @@ export type Kind =
   | 'capsid'
   | 'bacterium'
   | 'cell'
-  | 'silhouette';
+  | 'silhouette'
+  | 'deepsky';
 
 export type Category =
   | 'asteroid'
@@ -859,8 +860,8 @@ const BASE: SpaceObject[] = [
     },
   },
   {
-    id: 'catseye', d: 0.2 * LY, kind: 'nebula', cat: 'nebula', dist: 3300 * LY, wiki: 'Cat%27s_Eye_Nebula',
-    look: { c: ['#4ad6c0', '#ff5a8a', '#8a6aff', '#ffffff'], p: [1, 0, 0, 0], q: [0.5, 0, 0, 0], seed: 5 },
+    id: 'catseye', d: 0.2 * LY, kind: 'deepsky', cat: 'nebula', dist: 3300 * LY, wiki: 'Cat%27s_Eye_Nebula',
+    look: { c: ['#4ad6c0', '#ff5a8a', '#8a6aff', '#ffffff'], p: [1, 0, 0, 0], q: [0.5, 0, 0, 0], seed: 5, tex: ['deepsky_catseye.webp'] },
     name: { en: 'Cat\'s Eye Nebula', ru: 'Туманность Кошачий Глаз', zh: '猫眼星云' },
     fact: {
       en: 'The glowing shells shed by a dying star. One of the most complex nebulae ever seen.',
@@ -899,8 +900,8 @@ const BASE: SpaceObject[] = [
     },
   },
   {
-    id: 'pillars', d: 4 * LY, kind: 'nebula', cat: 'nebula', dist: 6500 * LY, wiki: 'Pillars_of_Creation',
-    look: { c: ['#4a2a1a', '#c08a50', '#3ac0b0', '#ffe0b0'], p: [2, 0, 0, 0], seed: 17 },
+    id: 'pillars', d: 4 * LY, kind: 'deepsky', cat: 'nebula', dist: 6500 * LY, wiki: 'Pillars_of_Creation',
+    look: { c: ['#4a2a1a', '#c08a50', '#3ac0b0', '#ffe0b0'], p: [2, 0, 0, 0], seed: 17, tex: ['deepsky_pillars.webp'] },
     name: { en: 'Pillars of Creation', ru: 'Столпы Творения', zh: '创生之柱' },
     fact: {
       en: 'Towering columns of gas and dust where new stars are being born inside the Eagle Nebula.',
@@ -909,8 +910,8 @@ const BASE: SpaceObject[] = [
     },
   },
   {
-    id: 'crab', d: 11 * LY, kind: 'nebula', cat: 'nebula', dist: 6500 * LY, wiki: 'Crab_Nebula',
-    look: { c: ['#ff5a3a', '#4a8aff', '#ffd08a', '#ffffff'], p: [5, 0, 0, 0], seed: 21 },
+    id: 'crab', d: 11 * LY, kind: 'deepsky', cat: 'nebula', dist: 6500 * LY, wiki: 'Crab_Nebula',
+    look: { c: ['#ff5a3a', '#4a8aff', '#ffd08a', '#ffffff'], p: [5, 0, 0, 0], seed: 21, tex: ['deepsky_crab.webp'] },
     name: { en: 'Crab Nebula', ru: 'Крабовидная туманность', zh: '蟹状星云' },
     fact: {
       en: 'The remains of a supernova recorded by Chinese astronomers in 1054. A pulsar spins 30 times per second at its centre.',
@@ -919,8 +920,8 @@ const BASE: SpaceObject[] = [
     },
   },
   {
-    id: 'orion', d: 24 * LY, kind: 'nebula', cat: 'nebula', dist: 1344 * LY, wiki: 'Orion_Nebula',
-    look: { c: ['#ff4a7a', '#3a8aff', '#ffb070', '#ffffff'], p: [0, 0, 0, 0], q: [0.7, 0, 0, 0], seed: 33 },
+    id: 'orion', d: 24 * LY, kind: 'deepsky', cat: 'nebula', dist: 1344 * LY, wiki: 'Orion_Nebula',
+    look: { c: ['#ff4a7a', '#3a8aff', '#ffb070', '#ffffff'], p: [0, 0, 0, 0], q: [0.7, 0, 0, 0], seed: 33, tex: ['deepsky_orion.webp'] },
     name: { en: 'Orion Nebula', ru: 'Туманность Ориона', zh: '猎户座星云' },
     fact: {
       en: 'The nearest large stellar nursery, visible to the naked eye as the fuzzy "sword" of Orion.',
@@ -939,8 +940,8 @@ const BASE: SpaceObject[] = [
     },
   },
   {
-    id: 'omegacen', d: 150 * LY, kind: 'cluster', cat: 'cluster', dist: 17000 * LY, wiki: 'Omega_Centauri',
-    look: { c: ['#ffe0b0', '#fff4e0', '#ffb070'], p: [1, 0, 0, 0], ext: 1.2 },
+    id: 'omegacen', d: 150 * LY, kind: 'deepsky', cat: 'cluster', dist: 17000 * LY, wiki: 'Omega_Centauri',
+    look: { c: ['#ffe0b0', '#fff4e0', '#ffb070'], p: [1, 0, 0, 0], ext: 1.2, tex: ['deepsky_omegacen.webp'] },
     name: { en: 'Omega Centauri', ru: 'Омега Центавра', zh: '半人马座ω' },
     fact: {
       en: 'About 10 million stars packed into a ball. It may be the stripped core of a small galaxy eaten by the Milky Way.',
@@ -949,8 +950,8 @@ const BASE: SpaceObject[] = [
     },
   },
   {
-    id: 'tarantula', d: 650 * LY, kind: 'nebula', cat: 'nebula', dist: 160000 * LY, wiki: 'Tarantula_Nebula',
-    look: { c: ['#ff5a8a', '#4a9aff', '#ffc070', '#ffffff'], p: [0, 0, 0, 0], q: [1, 0, 0, 0], seed: 57 },
+    id: 'tarantula', d: 650 * LY, kind: 'deepsky', cat: 'nebula', dist: 160000 * LY, wiki: 'Tarantula_Nebula',
+    look: { c: ['#ff5a8a', '#4a9aff', '#ffc070', '#ffffff'], p: [0, 0, 0, 0], q: [1, 0, 0, 0], seed: 57, tex: ['deepsky_tarantula.webp'] },
     name: { en: 'Tarantula Nebula', ru: 'Туманность Тарантул', zh: '蜘蛛星云' },
     fact: {
       en: 'The most active star-forming region in the Local Group. If it were as close as Orion, it would cast shadows on Earth.',
@@ -979,8 +980,8 @@ const BASE: SpaceObject[] = [
     },
   },
   {
-    id: 'smc', d: 18900 * LY, kind: 'galaxy', cat: 'galaxy', dist: 200000 * LY, wiki: 'Small_Magellanic_Cloud',
-    look: { c: ['#cfe0ff', '#ffe8c0', '#ff6a9a'], p: [2, 0, 0, 0.55], q: [0.7, 0.4, 0, 0], seed: 71, ext: 1.1 },
+    id: 'smc', d: 18900 * LY, kind: 'deepsky', cat: 'galaxy', dist: 200000 * LY, wiki: 'Small_Magellanic_Cloud',
+    look: { c: ['#cfe0ff', '#ffe8c0', '#ff6a9a'], p: [2, 0, 0, 0.55], q: [0.7, 0.4, 0, 0], seed: 71, ext: 1.1, tex: ['deepsky_smc.webp'] },
     name: { en: 'Small Magellanic Cloud', ru: 'Малое Магелланово Облако', zh: '小麦哲伦云' },
     fact: {
       en: 'A dwarf galaxy orbiting the Milky Way, visible from the Southern Hemisphere as a detached piece of the Milky Way.',
@@ -989,8 +990,8 @@ const BASE: SpaceObject[] = [
     },
   },
   {
-    id: 'lmc', d: 32200 * LY, kind: 'galaxy', cat: 'galaxy', dist: 160000 * LY, wiki: 'Large_Magellanic_Cloud',
-    look: { c: ['#cfe0ff', '#fff0d0', '#ff5a8a'], p: [2, 1, 0, 0.7], q: [0.8, -0.3, 0, 0], seed: 83, ext: 1.1 },
+    id: 'lmc', d: 32200 * LY, kind: 'deepsky', cat: 'galaxy', dist: 160000 * LY, wiki: 'Large_Magellanic_Cloud',
+    look: { c: ['#cfe0ff', '#fff0d0', '#ff5a8a'], p: [2, 1, 0, 0.7], q: [0.8, -0.3, 0, 0], seed: 83, ext: 1.1, tex: ['deepsky_lmc.webp'] },
     name: { en: 'Large Magellanic Cloud', ru: 'Большое Магелланово Облако', zh: '大麦哲伦云' },
     fact: {
       en: 'The Milky Way\'s largest satellite galaxy. In 1987 a supernova exploded there that was visible to the naked eye.',
@@ -1009,8 +1010,8 @@ const BASE: SpaceObject[] = [
     },
   },
   {
-    id: 'andromeda', d: 220000 * LY, kind: 'galaxy', cat: 'galaxy', dist: 2.5e6 * LY, wiki: 'Andromeda_Galaxy',
-    look: { c: ['#c0d0ff', '#fff0d8', '#ff7aa0', '#2a1a10'], p: [1, 2, 0.4, 1], q: [0.32, 0.45, 0, 0], ext: 1.15 },
+    id: 'andromeda', d: 220000 * LY, kind: 'deepsky', cat: 'galaxy', dist: 2.5e6 * LY, wiki: 'Andromeda_Galaxy',
+    look: { c: ['#c0d0ff', '#fff0d8', '#ff7aa0', '#2a1a10'], p: [1, 2, 0.4, 1], q: [0.32, 0.45, 0, 0], ext: 1.15, tex: ['deepsky_andromeda.webp'] },
     name: { en: 'Andromeda Galaxy', ru: 'Галактика Андромеды', zh: '仙女座星系' },
     fact: {
       en: 'The most distant object you can see with the naked eye. It is on a collision course with the Milky Way.',
@@ -1049,8 +1050,8 @@ const BASE: SpaceObject[] = [
     },
   },
   {
-    id: 'virgo', d: 15e6 * LY, kind: 'group', cat: 'galaxyGroup', dist: 54e6 * LY, wiki: 'Virgo_Cluster',
-    look: { c: ['#ffe8c0', '#ffffff', '#ffb080'], p: [0.6, 0, 0, 0], ext: 1.1 },
+    id: 'virgo', d: 15e6 * LY, kind: 'deepsky', cat: 'galaxyGroup', dist: 54e6 * LY, wiki: 'Virgo_Cluster',
+    look: { c: ['#ffe8c0', '#ffffff', '#ffb080'], p: [0.6, 0, 0, 0], ext: 1.1, tex: ['deepsky_virgo.webp'] },
     name: { en: 'Virgo Cluster', ru: 'Скопление Девы', zh: '室女座星系团' },
     fact: {
       en: 'A swarm of 1,300–2,000 galaxies, including M87 and its giant black hole.',

@@ -367,8 +367,8 @@ export const EXTRA: SpaceObject[] = [
   },
   // ---------- nebulae (detail) ----------
   {
-    id: 'm27', d: 2.365e16, kind: 'nebula', cat: 'nebula', dist: 1227 * LY, wiki: 'Dumbbell_Nebula', detail: true,
-    look: { c: ['#4ad6c0', '#ff5a8a', '#8a6aff', '#ffffff'], p: [1, 0, 0, 0], q: [0.5, 0, 0, 0], seed: 8 },
+    id: 'm27', d: 2.365e16, kind: 'deepsky', cat: 'nebula', dist: 1227 * LY, wiki: 'Dumbbell_Nebula', detail: true,
+    look: { c: ['#4ad6c0', '#ff5a8a', '#8a6aff', '#ffffff'], p: [1, 0, 0, 0], q: [0.5, 0, 0, 0], seed: 8, tex: ['deepsky_m27.webp'] },
     name: { en: 'Dumbbell Nebula', ru: 'Туманность Гантель', zh: '哑铃星云' },
     fact: {
       en: 'The first planetary nebula ever discovered (1764): the bloated dying breath of a Sun-like star, shaped like a dumbbell.',
@@ -377,8 +377,8 @@ export const EXTRA: SpaceObject[] = [
     },
   },
   {
-    id: 'horsehead', d: 3.311e16, kind: 'nebula', cat: 'nebula', dist: 1375 * LY, wiki: 'Horsehead_Nebula', detail: true,
-    look: { c: ['#1a0f0a', '#4a2a1a', '#c08a50', '#ffffff'], p: [0.5, 0, 0, 0], q: [0.2, 0, 0, 0], seed: 12 },
+    id: 'horsehead', d: 3.311e16, kind: 'deepsky', cat: 'nebula', dist: 1375 * LY, wiki: 'Horsehead_Nebula', detail: true,
+    look: { c: ['#1a0f0a', '#4a2a1a', '#c08a50', '#ffffff'], p: [0.5, 0, 0, 0], q: [0.2, 0, 0, 0], seed: 12, tex: ['deepsky_horsehead.webp'] },
     name: { en: 'Horsehead Nebula', ru: 'Туманность Конская Голова', zh: '马头星云' },
     fact: {
       en: 'A dark cloud silhouetted against glowing gas behind it — one of the most recognizable shapes in the sky.',
@@ -387,8 +387,8 @@ export const EXTRA: SpaceObject[] = [
     },
   },
   {
-    id: 'ngc7293', d: 5.43e16, kind: 'nebula', cat: 'nebula', dist: 680 * LY, wiki: 'Helix_Nebula', detail: true,
-    look: { c: ['#4ad6c0', '#ff5a8a', '#3a8aff', '#ffffff'], p: [1, 0, 0, 0], q: [0.55, 0, 0, 0], seed: 9 },
+    id: 'ngc7293', d: 5.43e16, kind: 'deepsky', cat: 'nebula', dist: 680 * LY, wiki: 'Helix_Nebula', detail: true,
+    look: { c: ['#4ad6c0', '#ff5a8a', '#3a8aff', '#ffffff'], p: [1, 0, 0, 0], q: [0.55, 0, 0, 0], seed: 9, tex: ['deepsky_ngc7293.webp'] },
     name: { en: 'Helix Nebula', ru: 'Туманность Улитка', zh: '螺旋星云' },
     fact: {
       en: 'The "Eye of God": the closest planetary nebula to Earth. A dying star\'s shells, photographed here in stunning detail.',
@@ -397,8 +397,8 @@ export const EXTRA: SpaceObject[] = [
     },
   },
   {
-    id: 'm20', d: 3.784e17, kind: 'nebula', cat: 'nebula', dist: 5200 * LY, wiki: 'Trifid_Nebula', detail: true,
-    look: { c: ['#ff5a8a', '#3a8aff', '#4ad6c0', '#ffffff'], p: [0, 0, 0, 0], q: [0.7, 0, 0, 0], seed: 23 },
+    id: 'm20', d: 3.784e17, kind: 'deepsky', cat: 'nebula', dist: 5200 * LY, wiki: 'Trifid_Nebula', detail: true,
+    look: { c: ['#ff5a8a', '#3a8aff', '#4ad6c0', '#ffffff'], p: [0, 0, 0, 0], q: [0.7, 0, 0, 0], seed: 23, tex: ['deepsky_m20.webp'] },
     name: { en: 'Trifid Nebula', ru: 'Тройственная туманность', zh: '三叶星云' },
     fact: {
       en: 'A cosmic palette knife: emission, reflection and dark dust bands split it into three lobes in the heart of Sagittarius.',
@@ -407,8 +407,8 @@ export const EXTRA: SpaceObject[] = [
     },
   },
   {
-    id: 'm17', d: 3.784e17, kind: 'nebula', cat: 'nebula', dist: 5500 * LY, wiki: 'Omega_Nebula', detail: true,
-    look: { c: ['#ff5a8a', '#4a9aff', '#ffe0b0', '#ffffff'], p: [0, 0, 0, 0], q: [0.75, 0, 0, 0], seed: 27 },
+    id: 'm17', d: 3.784e17, kind: 'deepsky', cat: 'nebula', dist: 5500 * LY, wiki: 'Omega_Nebula', detail: true,
+    look: { c: ['#ff5a8a', '#4a9aff', '#ffe0b0', '#ffffff'], p: [0, 0, 0, 0], q: [0.75, 0, 0, 0], seed: 27, tex: ['deepsky_m17.webp'] },
     name: { en: 'Omega Nebula', ru: 'Туманность Омега', zh: '天鹅星云' },
     fact: {
       en: 'One of the brightest star nurseries in the galaxy, shaped like a swan with outstretched wings.',
@@ -417,8 +417,8 @@ export const EXTRA: SpaceObject[] = [
     },
   },
   {
-    id: 'm8', d: 8.515e17, kind: 'nebula', cat: 'nebula', dist: 4100 * LY, wiki: 'Lagoon_Nebula', detail: true,
-    look: { c: ['#ff6a9a', '#4a9aff', '#ffc070', '#ffffff'], p: [0, 0, 0, 0], q: [0.8, 0, 0, 0], seed: 31 },
+    id: 'm8', d: 8.515e17, kind: 'deepsky', cat: 'nebula', dist: 4100 * LY, wiki: 'Lagoon_Nebula', detail: true,
+    look: { c: ['#ff6a9a', '#4a9aff', '#ffc070', '#ffffff'], p: [0, 0, 0, 0], q: [0.8, 0, 0, 0], seed: 31, tex: ['deepsky_m8.webp'] },
     name: { en: 'Lagoon Nebula', ru: 'Туманность Лагуна', zh: '礁湖星云' },
     fact: {
       en: 'A vast glowing lagoon of gas in Sagittarius, just visible to the naked eye as a misty patch in the Milky Way.',
@@ -427,8 +427,8 @@ export const EXTRA: SpaceObject[] = [
     },
   },
   {
-    id: 'ngc7000', d: 8.515e17, kind: 'nebula', cat: 'nebula', dist: 2590 * LY, wiki: 'North_America_Nebula', detail: true,
-    look: { c: ['#ff5a7a', '#3a8aff', '#ffe0b0', '#ffffff'], p: [0, 0, 0, 0], q: [0.65, 0, 0, 0], seed: 36 },
+    id: 'ngc7000', d: 8.515e17, kind: 'deepsky', cat: 'nebula', dist: 2590 * LY, wiki: 'North_America_Nebula', detail: true,
+    look: { c: ['#ff5a7a', '#3a8aff', '#ffe0b0', '#ffffff'], p: [0, 0, 0, 0], q: [0.65, 0, 0, 0], seed: 36, tex: ['deepsky_ngc7000.webp'] },
     name: { en: 'North America Nebula', ru: 'Туманность Северная Америка', zh: '北美洲星云' },
     fact: {
       en: 'Its glowing outline really does look like the continent of North America — "Mexico" included.',
@@ -437,8 +437,8 @@ export const EXTRA: SpaceObject[] = [
     },
   },
   {
-    id: 'rosette', d: 1.23e18, kind: 'nebula', cat: 'nebula', dist: 5000 * LY, wiki: 'Rosette_Nebula', detail: true,
-    look: { c: ['#ff5a8a', '#4a9aff', '#ffd0b0', '#ffffff'], p: [0, 0, 0, 0], q: [0.85, 0, 0, 0], seed: 39 },
+    id: 'rosette', d: 1.23e18, kind: 'deepsky', cat: 'nebula', dist: 5000 * LY, wiki: 'Rosette_Nebula', detail: true,
+    look: { c: ['#ff5a8a', '#4a9aff', '#ffd0b0', '#ffffff'], p: [0, 0, 0, 0], q: [0.85, 0, 0, 0], seed: 39, tex: ['deepsky_rosette.webp'] },
     name: { en: 'Rosette Nebula', ru: 'Туманность Розетка', zh: '玫瑰星云' },
     fact: {
       en: 'A cosmic rose over 100 light-years wide, blooming in Monoceros. Its central cluster has carved a hollow in its petals.',
@@ -457,8 +457,8 @@ export const EXTRA: SpaceObject[] = [
     },
   },
   {
-    id: 'ngc3372', d: 4.352e18, kind: 'nebula', cat: 'nebula', dist: 7500 * LY, wiki: 'Carina_Nebula', detail: true,
-    look: { c: ['#ffb070', '#3a8aff', '#ff5a8a', '#ffffff'], p: [2, 0, 0, 0], q: [0.9, 0, 0, 0], seed: 47 },
+    id: 'ngc3372', d: 4.352e18, kind: 'deepsky', cat: 'nebula', dist: 7500 * LY, wiki: 'Carina_Nebula', detail: true,
+    look: { c: ['#ffb070', '#3a8aff', '#ff5a8a', '#ffffff'], p: [2, 0, 0, 0], q: [0.9, 0, 0, 0], seed: 47, tex: ['deepsky_ngc3372.webp'] },
     name: { en: 'Carina Nebula', ru: 'Туманность Киль', zh: '船底座星云' },
     fact: {
       en: 'One of the largest and brightest nebulae in the sky, home to Eta Carinae — the most violent star we know of.',
@@ -468,8 +468,8 @@ export const EXTRA: SpaceObject[] = [
   },
   // ---------- clusters (detail) ----------
   {
-    id: 'r136', d: 9.461e16, kind: 'cluster', cat: 'cluster', dist: 163000 * LY, wiki: 'R136', detail: true,
-    look: { c: ['#bcd4ff', '#ffffff', '#8ab4ff'], p: [1, 0, 0, 0], ext: 1.2 },
+    id: 'r136', d: 9.461e16, kind: 'deepsky', cat: 'cluster', dist: 163000 * LY, wiki: 'R136', detail: true,
+    look: { c: ['#bcd4ff', '#ffffff', '#8ab4ff'], p: [1, 0, 0, 0], ext: 1.2, tex: ['deepsky_r136.webp'] },
     name: { en: 'R136', ru: 'R136', zh: 'R136星团' },
     fact: {
       en: 'A super star cluster in the Tarantula Nebula, home to R136a1 — the most massive star known. Dozens of titans packed into a few light-years.',
@@ -478,8 +478,8 @@ export const EXTRA: SpaceObject[] = [
     },
   },
   {
-    id: 'm45', d: 1.343e17, kind: 'cluster', cat: 'cluster', dist: 444 * LY, wiki: 'Pleiades', detail: true,
-    look: { c: ['#bcd4ff', '#ffffff', '#8ab4ff'], p: [1, 0, 0, 0], ext: 1.2 },
+    id: 'm45', d: 1.343e17, kind: 'deepsky', cat: 'cluster', dist: 444 * LY, wiki: 'Pleiades', detail: true,
+    look: { c: ['#bcd4ff', '#ffffff', '#8ab4ff'], p: [1, 0, 0, 0], ext: 1.2, tex: ['deepsky_m45.webp'] },
     name: { en: 'Pleiades (M45)', ru: 'Плеяды (M45)', zh: '昴星团' },
     fact: {
       en: 'The Seven Sisters: the easiest cluster to spot in the winter sky, wrapped in wispy blue reflection nebulosity.',
@@ -498,8 +498,8 @@ export const EXTRA: SpaceObject[] = [
     },
   },
   {
-    id: 'm44', d: 1.514e17, kind: 'cluster', cat: 'cluster', dist: 577 * LY, wiki: 'Beehive_Cluster', detail: true,
-    look: { c: ['#ffe8c0', '#fff8e8', '#ffc070'], p: [1, 0, 0, 0], ext: 1.2 },
+    id: 'm44', d: 1.514e17, kind: 'deepsky', cat: 'cluster', dist: 577 * LY, wiki: 'Beehive_Cluster', detail: true,
+    look: { c: ['#ffe8c0', '#fff8e8', '#ffc070'], p: [1, 0, 0, 0], ext: 1.2, tex: ['deepsky_m44.webp'] },
     name: { en: 'Beehive Cluster (M44)', ru: 'Ясли (M44)', zh: '蜂巢星团' },
     fact: {
       en: 'A swarm of stars in the dim constellation Cancer. Ancient stargazers saw it as a manger between two donkeys.',
@@ -538,8 +538,8 @@ export const EXTRA: SpaceObject[] = [
     },
   },
   {
-    id: 'm11', d: 4.73e17, kind: 'cluster', cat: 'cluster', dist: 6200 * LY, wiki: 'Messier_11', detail: true,
-    look: { c: ['#cfe0ff', '#ffffff', '#8ab4ff'], p: [1, 0, 0, 0], ext: 1.2 },
+    id: 'm11', d: 4.73e17, kind: 'deepsky', cat: 'cluster', dist: 6200 * LY, wiki: 'Messier_11', detail: true,
+    look: { c: ['#cfe0ff', '#ffffff', '#8ab4ff'], p: [1, 0, 0, 0], ext: 1.2, tex: ['deepsky_m11.webp'] },
     name: { en: 'Wild Duck Cluster (M11)', ru: 'Дикие Утки (M11)', zh: '野鸭星团' },
     fact: {
       en: 'Thousands of stars squeezed into a triangular wedge, like a flock of wild ducks in flight — hence the name.',
@@ -569,8 +569,8 @@ export const EXTRA: SpaceObject[] = [
   },
   // ---------- galaxies (detail) ----------
   {
-    id: 'm82', d: 3.5e20, kind: 'galaxy', cat: 'galaxy', dist: 12e6 * LY, wiki: 'Messier_82', detail: true,
-    look: { c: ['#ffe0c0', '#ff8a5a', '#c03a1a'], p: [1, 0.2, 0.9, 0.35], q: [0.7, 0.2, 0, 0], seed: 61, ext: 1.1 },
+    id: 'm82', d: 3.5e20, kind: 'deepsky', cat: 'galaxy', dist: 12e6 * LY, wiki: 'Messier_82', detail: true,
+    look: { c: ['#ffe0c0', '#ff8a5a', '#c03a1a'], p: [1, 0.2, 0.9, 0.35], q: [0.7, 0.2, 0, 0], seed: 61, ext: 1.1, tex: ['deepsky_m82.webp'] },
     name: { en: 'Cigar Galaxy (M82)', ru: 'Сигара (M82)', zh: '雪茄星系' },
     fact: {
       en: 'A starburst galaxy making stars ten times faster than the Milky Way, blowing a fountain of hot gas out of its middle.',
@@ -579,8 +579,8 @@ export const EXTRA: SpaceObject[] = [
     },
   },
   {
-    id: 'm104', d: 4.73e20, kind: 'galaxy', cat: 'galaxy', dist: 31e6 * LY, wiki: 'Sombrero_Galaxy', detail: true,
-    look: { c: ['#ffe8c0', '#cfe0ff', '#3a2a1a'], p: [1.2, 0.5, 0.7, 0.3], q: [0.9, 0.6, 0, 0], seed: 63, ext: 1.1 },
+    id: 'm104', d: 4.73e20, kind: 'deepsky', cat: 'galaxy', dist: 31e6 * LY, wiki: 'Sombrero_Galaxy', detail: true,
+    look: { c: ['#ffe8c0', '#cfe0ff', '#3a2a1a'], p: [1.2, 0.5, 0.7, 0.3], q: [0.9, 0.6, 0, 0], seed: 63, ext: 1.1, tex: ['deepsky_m104.webp'] },
     name: { en: 'Sombrero Galaxy (M104)', ru: 'Сомбреро (M104)', zh: '草帽星系' },
     fact: {
       en: 'A spiral seen edge-on: a huge glowing bulge rimmed by a dark dust ring gives it the shape of a Mexican hat.',
@@ -589,8 +589,8 @@ export const EXTRA: SpaceObject[] = [
     },
   },
   {
-    id: 'm64', d: 5.109e20, kind: 'galaxy', cat: 'galaxy', dist: 24e6 * LY, wiki: 'Black_Eye_Galaxy', detail: true,
-    look: { c: ['#cfe0ff', '#ffe8c0', '#1a1210'], p: [1, 1, 0.8, 0.4], q: [0.8, 0.5, 0, 0], seed: 66, ext: 1.1 },
+    id: 'm64', d: 5.109e20, kind: 'deepsky', cat: 'galaxy', dist: 24e6 * LY, wiki: 'Black_Eye_Galaxy', detail: true,
+    look: { c: ['#cfe0ff', '#ffe8c0', '#1a1210'], p: [1, 1, 0.8, 0.4], q: [0.8, 0.5, 0, 0], seed: 66, ext: 1.1, tex: ['deepsky_m64.webp'] },
     name: { en: 'Black Eye Galaxy (M64)', ru: 'Чёрный Глаз (M64)', zh: '黑眼星系' },
     fact: {
       en: 'A dark band of dust crosses its bright core like a black eye — the scar of a galaxy merger long ago.',
@@ -599,8 +599,8 @@ export const EXTRA: SpaceObject[] = [
     },
   },
   {
-    id: 'm83', d: 5.203e20, kind: 'galaxy', cat: 'galaxy', dist: 15e6 * LY, wiki: 'Messier_83', detail: true,
-    look: { c: ['#cfe0ff', '#ffe8c0', '#ff6a9a'], p: [2, 1.6, 0, 0.7], q: [0.8, 0.3, 0, 0], seed: 69, ext: 1.1 },
+    id: 'm83', d: 5.203e20, kind: 'deepsky', cat: 'galaxy', dist: 15e6 * LY, wiki: 'Messier_83', detail: true,
+    look: { c: ['#cfe0ff', '#ffe8c0', '#ff6a9a'], p: [2, 1.6, 0, 0.7], q: [0.8, 0.3, 0, 0], seed: 69, ext: 1.1, tex: ['deepsky_m83.webp'] },
     name: { en: 'Southern Pinwheel (M83)', ru: 'Южная Вертушка (M83)', zh: '南风车星系' },
     fact: {
       en: 'One of the brightest southern spirals, dotted with supernova blasts — six have flared here in a century.',
@@ -609,8 +609,8 @@ export const EXTRA: SpaceObject[] = [
     },
   },
   {
-    id: 'ngc5128', d: 5.676e20, kind: 'galaxy', cat: 'galaxy', dist: 13e6 * LY, wiki: 'Centaurus_A', detail: true,
-    look: { c: ['#ffe0c0', '#cfe0ff', '#1a1210'], p: [1.5, 0.6, 0.9, 0.5], q: [0.9, 0.7, 0, 0], seed: 72, ext: 1.1 },
+    id: 'ngc5128', d: 5.676e20, kind: 'deepsky', cat: 'galaxy', dist: 13e6 * LY, wiki: 'Centaurus_A', detail: true,
+    look: { c: ['#ffe0c0', '#cfe0ff', '#1a1210'], p: [1.5, 0.6, 0.9, 0.5], q: [0.9, 0.7, 0, 0], seed: 72, ext: 1.1, tex: ['deepsky_ngc5128.webp'] },
     name: { en: 'Centaurus A', ru: 'Центавр A', zh: '半人马A' },
     fact: {
       en: 'The wreck of two merged galaxies, sliced across by a thick dust lane and launching radio jets millions of light-years long.',
@@ -619,8 +619,8 @@ export const EXTRA: SpaceObject[] = [
     },
   },
   {
-    id: 'm33', d: 5.782e20, kind: 'galaxy', cat: 'galaxy', dist: 2.88e6 * LY, wiki: 'Triangulum_Galaxy', detail: true,
-    look: { c: ['#cfe0ff', '#ffe8c0', '#ff6a9a'], p: [2, 0.4, 0, 0.45], q: [0.6, 0.5, 0, 0], seed: 74, ext: 1.1 },
+    id: 'm33', d: 5.782e20, kind: 'deepsky', cat: 'galaxy', dist: 2.88e6 * LY, wiki: 'Triangulum_Galaxy', detail: true,
+    look: { c: ['#cfe0ff', '#ffe8c0', '#ff6a9a'], p: [2, 0.4, 0, 0.45], q: [0.6, 0.5, 0, 0], seed: 74, ext: 1.1, tex: ['deepsky_m33.webp'] },
     name: { en: 'Triangulum Galaxy (M33)', ru: 'Галактика Треугольника (M33)', zh: '三角座星系' },
     fact: {
       en: 'The third-largest member of our Local Group, a loose spiral right at the edge of naked-eye visibility.',
@@ -629,8 +629,8 @@ export const EXTRA: SpaceObject[] = [
     },
   },
   {
-    id: 'm51', d: 7.275e20, kind: 'galaxy', cat: 'galaxy', dist: 28e6 * LY, wiki: 'Whirlpool_Galaxy', detail: true,
-    look: { c: ['#cfe0ff', '#ffe8c0', '#ff6a9a'], p: [2, 2, 0, 0.8], q: [0.8, -0.2, 0, 0], seed: 76, ext: 1.1 },
+    id: 'm51', d: 7.275e20, kind: 'deepsky', cat: 'galaxy', dist: 28e6 * LY, wiki: 'Whirlpool_Galaxy', detail: true,
+    look: { c: ['#cfe0ff', '#ffe8c0', '#ff6a9a'], p: [2, 2, 0, 0.8], q: [0.8, -0.2, 0, 0], seed: 76, ext: 1.1, tex: ['deepsky_m51.webp'] },
     name: { en: 'Whirlpool Galaxy (M51)', ru: 'Водоворот (M51)', zh: '涡状星系' },
     fact: {
       en: 'The first galaxy where a spiral was seen (1845). Its small companion is tugging the arms into a perfect whirlpool.',
@@ -639,8 +639,8 @@ export const EXTRA: SpaceObject[] = [
     },
   },
   {
-    id: 'm81', d: 8.893e20, kind: 'galaxy', cat: 'galaxy', dist: 12e6 * LY, wiki: 'Messier_81', detail: true,
-    look: { c: ['#cfe0ff', '#ffe8c0', '#ff6a9a'], p: [2, 1.4, 0, 0.75], q: [0.85, -0.3, 0, 0], seed: 78, ext: 1.1 },
+    id: 'm81', d: 8.893e20, kind: 'deepsky', cat: 'galaxy', dist: 12e6 * LY, wiki: 'Messier_81', detail: true,
+    look: { c: ['#cfe0ff', '#ffe8c0', '#ff6a9a'], p: [2, 1.4, 0, 0.75], q: [0.85, -0.3, 0, 0], seed: 78, ext: 1.1, tex: ['deepsky_m81.webp'] },
     name: { en: 'Bode\'s Galaxy (M81)', ru: 'Галактика Боде (M81)', zh: '波德星系' },
     fact: {
       en: 'A near-perfect spiral near the Big Dipper, locked in a gravitational tango with the Cigar Galaxy.',
@@ -649,8 +649,8 @@ export const EXTRA: SpaceObject[] = [
     },
   },
   {
-    id: 'ngc1300', d: 1.041e21, kind: 'galaxy', cat: 'galaxy', dist: 61e6 * LY, wiki: 'NGC_1300', detail: true,
-    look: { c: ['#cfe0ff', '#ffe8c0', '#ff6a9a'], p: [1, 1.8, 0, 0.8], q: [0.9, -0.4, 0, 0], seed: 80, ext: 1.1 },
+    id: 'ngc1300', d: 1.041e21, kind: 'deepsky', cat: 'galaxy', dist: 61e6 * LY, wiki: 'NGC_1300', detail: true,
+    look: { c: ['#cfe0ff', '#ffe8c0', '#ff6a9a'], p: [1, 1.8, 0, 0.8], q: [0.9, -0.4, 0, 0], seed: 80, ext: 1.1, tex: ['deepsky_ngc1300.webp'] },
     name: { en: 'NGC 1300', ru: 'NGC 1300', zh: 'NGC 1300' },
     fact: {
       en: 'The textbook barred spiral: its arms spring from a bright rod through the core instead of the centre itself.',
@@ -659,8 +659,8 @@ export const EXTRA: SpaceObject[] = [
     },
   },
   {
-    id: 'm101', d: 1.608e21, kind: 'galaxy', cat: 'galaxy', dist: 21e6 * LY, wiki: 'Pinwheel_Galaxy', detail: true,
-    look: { c: ['#cfe0ff', '#ffe8c0', '#ff6a9a'], p: [2, 2.4, 0, 0.85], q: [0.9, 0.2, 0, 0], seed: 82, ext: 1.1 },
+    id: 'm101', d: 1.608e21, kind: 'deepsky', cat: 'galaxy', dist: 21e6 * LY, wiki: 'Pinwheel_Galaxy', detail: true,
+    look: { c: ['#cfe0ff', '#ffe8c0', '#ff6a9a'], p: [2, 2.4, 0, 0.85], q: [0.9, 0.2, 0, 0], seed: 82, ext: 1.1, tex: ['deepsky_m101.webp'] },
     name: { en: 'Pinwheel Galaxy (M101)', ru: 'Вертушка (M101)', zh: '风车星系' },
     fact: {
       en: 'A grand-design spiral 70% wider than the Milky Way, its arms studded with pink star-forming regions.',
@@ -669,8 +669,8 @@ export const EXTRA: SpaceObject[] = [
     },
   },
   {
-    id: 'ngc4038', d: 4.73e21, kind: 'galaxy', cat: 'galaxy', dist: 62e6 * LY, wiki: 'Antennae_Galaxies', detail: true,
-    look: { c: ['#ffd0a0', '#ff8a5a', '#cfe0ff'], p: [3, 1, 0.6, 0.4], q: [0.6, 0.8, 0, 0], seed: 85, ext: 1.15 },
+    id: 'ngc4038', d: 4.73e21, kind: 'deepsky', cat: 'galaxy', dist: 62e6 * LY, wiki: 'Antennae_Galaxies', detail: true,
+    look: { c: ['#ffd0a0', '#ff8a5a', '#cfe0ff'], p: [3, 1, 0.6, 0.4], q: [0.6, 0.8, 0, 0], seed: 85, ext: 1.15, tex: ['deepsky_ngc4038.webp'] },
     name: { en: 'Antennae Galaxies', ru: 'Антенны', zh: '天线星系' },
     fact: {
       en: 'Two spiral galaxies tearing each other apart, flinging out two long tidal tails like insect antennae — a preview of our own Milky Way\'s fate.',

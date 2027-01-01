@@ -1,9 +1,10 @@
 import './style.css';
-import { MICRO_PLUS_COSMOS, OBJECTS } from './data/objects';
+import { MICRO_PLUS_COSMOS, OBJECTS, type SpaceObject } from './data/objects';
 import { Universe, type Placed } from './render/scene';
 import { STRINGS, detectLang, type Lang } from './i18n';
 import { formatAlt, formatHint, formatLength, formatRatio, scaleBar, unitTip } from './format';
 import { Ambient } from './audio';
+import { DEEPSKY_CREDITS } from './data/deepsky-credits';
 
 // ---------- catalogue mode ----------
 // Simple (core) journey vs the full detailed catalogue, remembered locally.
@@ -72,9 +73,11 @@ const localSegW = () => {
   return WPOS[i + 1] - WPOS[i];
 };
 const SSS = new Set(['sun', 'mercury', 'venus_atmosphere', 'earth_day', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune']);
-const textureCredit = (tex?: string[]) => {
+const textureCredit = (o: SpaceObject) => {
+  const tex = o.look.tex;
   if (!tex?.length) return '';
   if (tex[0].startsWith('shape_')) return 'Illustration: AI-generated scientific render';
+  if (tex[0].startsWith('deepsky_')) return `Photo: ${DEEPSKY_CREDITS[o.id] ?? 'NASA / ESA (public domain)'}`;
   return SSS.has(tex[0]) ? 'Texture: Solar System Scope (CC BY 4.0)' : 'Texture: NASA / JPL / USGS (public domain)';
 };
 const EARTH = ACTIVE.find((o) => o.id === 'earth')!;
@@ -209,7 +212,7 @@ function openPanel(i: number) {
   $('p-ratio').textContent = i > 0 ? S.prevRatio(formatRatio(o.d / ACTIVE[i - 1].d, lang), ACTIVE[i - 1].name[lang]) : '';
   $('p-fact').textContent = o.fact[lang];
   $<HTMLAnchorElement>('p-wiki').href = `https://en.wikipedia.org/wiki/${o.wiki}`;
-  $('p-credits').textContent = textureCredit(o.look.tex);
+  $('p-credits').textContent = textureCredit(o);
   panel.classList.add('open');
   panel.setAttribute('aria-hidden', 'false');
 }

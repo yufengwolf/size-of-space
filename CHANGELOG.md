@@ -11,6 +11,7 @@ An interactive journey through **206 objects and 45 orders of magnitude**, from 
 - **Scientific illustrations** for all 37 microscopic/everyday objects, rendered on transparent backgrounds and checked for structural accuracy (H₂O = 2 H + 1 O, glucose = pyranose ring, etc.).
 - **Expanded cosmic catalogue**: 66 additional objects from the 星野天体数据库 (exoplanets, stars, nebulae, galaxies, black holes, large-scale structures), plus real NASA/USGS surface maps for 14 moons.
 - **Weighted progress axis** so dramatic scale jumps get screen time instead of equal-sized objects being crammed together.
+- **Real NASA/ESA deep-sky plates**: 34 nebulae, galaxies and star clusters (Hubble, JWST, Spitzer, WISE, GALEX, Chandra) replace procedural shaders, feathered into the starfield with per-object credits; large-scale structures stay procedural.
 - **Chinese UI** added alongside English and Russian; glassmorphic layout, new nebula starfield background and the shared Yufeng sidebar.
 
 ## v1.0.0: first release
